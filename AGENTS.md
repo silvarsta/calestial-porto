@@ -44,6 +44,7 @@ Wait for an explicit user instruction before advancing to the next phase. Do not
 
 - Architecture & target folder map: `docs/architecture.md`
 - Visual & interaction boundaries: `docs/design-brief.md`
+- Agent skills, plugins, MCP & conflict rules: `docs/agent-tools.md`
 - Current phase status, decisions & verification log: `docs/progress.md`
 - Setup & scripts overview: `README.md`
 
@@ -89,11 +90,68 @@ Never weaken ESLint, TypeScript, Prettier, or build checks to make verification 
 
 Load a skill only when the task matches its trigger:
 
-| Task Type                                                            | Skill                  | Path                                           |
-| -------------------------------------------------------------------- | ---------------------- | ---------------------------------------------- |
-| Routes, scaffolding, dependencies, component boundaries, refactoring | `project-architecture` | `.agents/skills/project-architecture/SKILL.md` |
-| Layout, design system, responsive, themes, accessibility, motion     | `ui-design`            | `.agents/skills/ui-design/SKILL.md`            |
-| Profile, projects, slugs, experience, legacy migration, CMS/data     | `content-management`   | `.agents/skills/content-management/SKILL.md`   |
-| Pre-handoff audit or requested review (read-only by default)         | `code-review`          | `.agents/skills/code-review/SKILL.md`          |
+| Task Type                                                            | Skill                         | Path                                                  |
+| -------------------------------------------------------------------- | ----------------------------- | ----------------------------------------------------- |
+| Routes, scaffolding, dependencies, component boundaries, refactoring | `project-architecture`        | `.agents/skills/project-architecture/SKILL.md`        |
+| Layout, design system, responsive, themes, accessibility, motion     | `ui-design`                   | `.agents/skills/ui-design/SKILL.md`                   |
+| Profile, projects, slugs, experience, legacy migration, CMS/data     | `content-management`          | `.agents/skills/content-management/SKILL.md`          |
+| Pre-handoff audit or requested review (read-only by default)         | `code-review`                 | `.agents/skills/code-review/SKILL.md`                 |
+| UI critique, audit, visual polish, typography/layout refinement      | `impeccable`                  | `.agents/skills/impeccable/SKILL.md`                  |
+| React/Next.js performance, Server/Client boundaries, bundle tuning   | `vercel-react-best-practices` | `.agents/skills/vercel-react-best-practices/SKILL.md` |
+
+---
+
+## AGENT SKILL ORCHESTRATION
+
+### A. Skill Selection
+
+- Identify the task domain before editing or auditing.
+- Load only skills relevant to the active task; never activate all external skills indiscriminately.
+- Read the selected skill's `SKILL.md` and required references before applying it.
+- Never claim a skill or MCP server was executed unless it was actually available and verified in the current session.
+
+### B. Responsibility
+
+- **Custom workspace skills** (`project-architecture`, `ui-design`, `content-management`, `code-review`) are the primary internal authorities for Silvanova.
+- **External skills and MCP tools** act strictly as domain specialists within defined boundaries:
+  - **Architecture**: Primary `project-architecture` | Supporting `vercel-react-best-practices`.
+  - **UI Implementation**: Primary `ui-design` | Supporting existing global `antislop` (when relevant and aligned with `docs/design-brief.md`).
+  - **Design Review**: Primary `ui-design` | Supporting `impeccable` (`critique`, `audit`, `polish`, `bolder`, `adapt`, `optimize`, `harden`, `clarify`).
+  - **Content Management**: Primary `content-management` | Supporting existing `antislop-copywriting` (when copy editing is relevant, preserving verified facts).
+  - **Code Quality**: Primary `code-review` | Supporting `vercel-react-best-practices`.
+  - **Browser Testing**: Primary `Playwright MCP` | Supporting `code-review`.
+- Do not refactor architecture, alter folder conventions, or perform an unrequested redesign when an external skill suggests a different generic pattern.
+- Deferred capabilities (including Impeccable's `animate` sub-command and deferred animation/taste/composition skills) remain paused until Phase 3 unless explicitly requested by the user.
+
+### C. Design Preservation (`Ethereal Constellation` Identity Protection)
+
+- Preserve `docs/design-brief.md`, approved design tokens, typography system, visual identity, and intentional decorative elements.
+- **Approved Design Concept**: `Ethereal Constellation` — feminine, elegant, modern, artistic, creative, professional, expressive, and interactive.
+- **Approved Visual Elements**: asymmetrical editorial layout, experimental typography, celestial decoration, constellation fragments, prismatic crystals, 2.5D layered composition, subtle aurora gradient, atmospheric lighting, shooting star trails, organic visual transitions, intentional whitespace, and responsive visual composition.
+- **Explicitly Avoid**: generic SaaS landing pages, template-like dashboards, repetitive equal-sized cards, excessive circular composition, monotonous radial navigation, continuously spinning objects, excessive glassmorphism, unnecessary badges, fake statistics, excessive gradients, excessive animation, generic AI-generated copywriting, and decorative elements unrelated to constellation.
+- Celestial decoration is an intentional personal branding requirement. External skills (including Anti-Slop and Impeccable) must **never** unilaterally strip approved celestial accents or gradients in favor of sterile minimalism. If a readability, contrast, performance, or accessibility issue arises, document an objective evaluation and propose adjustments that preserve the `Ethereal Constellation` identity.
+- When applying Anti-Slop rules, treat `docs/design-brief.md` as the explicit brand direction (R-37) and document the identity/hierarchy purpose for approved celestial elements (R-01, R-07, R-13, R-19, R-31).
+
+### D. Scope Management
+
+- Never start a future phase without explicit user instruction.
+- Do not edit unrelated files, add unrequested features, introduce unnecessary dependencies, or build premature abstractions.
+
+### E. Code Quality
+
+- Enforce TypeScript `strict`, prefer Server Components by default, and keep `'use client'` at minimal interactive leaves.
+- Maintain separation of concerns, proportional component reuse, and feature-based architecture (`src/features/`).
+- Avoid giant components, unnecessary abstraction, duplicate code, excessive `useEffect`, unjustified `any`, and unnecessary client-side rendering.
+
+### F. Verification
+
+- Run relevant static checks (`pnpm check`, `pnpm build`) after code or config changes.
+- Use Playwright MCP browser testing for UI tasks across Mobile (`360x800`), Tablet (`768x1024`), and Desktop (`1440x900`), checking console/hydration errors, overflow, and rendering.
+- Inspect `git status` and `git diff --check`, report actual outputs and blockers honestly, and never claim pass without observed evidence.
+
+### G. External Skill Safety & Priority Constraints
+
+- Never run external cleanup scripts, install entire skill bundles indiscriminately, execute uninspected third-party scripts/hooks, disable security checks, alter global user configs without permission, or store credentials in the repository.
+- **Antigravity Priority Note**: Workspace rules in `AGENTS.md` guide agent orchestration within this repository, but writing rules here cannot technically disable an Always-On global plugin or modify user-level `~/.gemini/config/` settings. If an unavoidable conflict arises with a global plugin, stop, report the conflict and impact clearly, and ask the user for direction.
 
 <!-- END:silvanova-project-rules -->

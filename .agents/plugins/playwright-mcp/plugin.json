@@ -1,0 +1,5 @@
+{
+  "name": "playwright-mcp",
+  "description": "Workspace-scoped Playwright MCP server for isolated headless browser testing on Windows.",
+  "repository": "https://github.com/microsoft/playwright-mcp"
+}

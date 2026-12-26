@@ -2,43 +2,53 @@
 
 ## Fase Aktif
 
-- **Phase 1 — Fondasi Proyek**: Selesai secara teknis; seluruh pemeriksaan statis, build, dan respons HTTP runtime lulus. Menunggu instruksi pengguna untuk Phase 2.
+- **Phase 1 — Fondasi Proyek**: Selesai.
+- **Phase 1.5 — Agent Skills & Development Tools Integration**: Selesai.
+- **Phase 2 — Design System & Global Styling**: Selesai; seluruh token, tipografi, tema Light/Dark/System, komponen dasar, dekorasi celestial, favicon, halaman development `/design-preview`, pengujian Playwright MCP 3 viewport × 2 tema + sweep 8 breakpoint, dan verifikasi HTTP 404 produksi lulus. Menunggu evaluasi pengguna sebelum **Phase 3**.
 
 ## Keputusan Penting
 
-1. **Root proyek**: Menggunakan langsung workspace kosong `D:\Project\Portofolio\calestial-porto` sebagai root proyek dengan `"name": "silvanova"` di `package.json` (disetujui pengguna), sehingga `AGENTS.md` dan `.agents/skills/` langsung terbaca tanpa folder bersarang dan file portfolio lama di direktori induk (`D:\Project\Portofolio`) tidak tersentuh.
-2. **Package manager**: `pnpm@12.31.0` dipasang resmi via `npm install -g pnpm --allow-scripts=pnpm` (atas izin pengguna) karena Corepack lokal (`0.13.0` dari Laragon Node 18) gagal memuat `pnpm@12.31.0`. Versi dikunci pada `packageManager` di `package.json` dengan satu lockfile `pnpm-lock.yaml`.
-3. **Versi stack**: Next.js `16.5.3` (App Router + Turbopack + Tailwind CSS `4.3.3` via `@tailwindcss/turbopack`), React `19.3.1`, TypeScript `^5` (`strict: true`), ESLint `^10` flat config (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript`, `eslint-config-prettier/flat`), dan Prettier `3.10.3`.
-4. **Runtime Node.js**: Diuji pada Node `v26.5.0` (memenuhi `engines.node >= 20.9.0` milik Next.js `16.5.3` dan syarat ESLint 10 `>=24`). Catatan: build `v26.5.0` ini belum mencantumkan label `process.release.lts`.
-5. **Halaman minimal `/` (`lang="en"`)**: `src/app/(professional)/page.tsx` adalah satu-satunya pemilik rute `/` sebagai Server Component membaca `profile` (`Silvana Ovarista`, `Web Developer`) dari `src/content/profile.ts` dengan kalimat `"Project foundation is ready."` agar selaras dengan `<html lang="en">`. File bawaan `src/app/page.tsx` telah dihapus.
-6. **Git lokal**: Repository Git lokal diinisialisasi di root proyek tanpa commit, push, atau perubahan remote/konfigurasi global.
+1. **Root proyek (Phase 1)**: `D:\Project\Portofolio\calestial-porto` (`"name": "silvanova"`), `pnpm@12.31.0`, Next.js `16.5.3` (App Router + Turbopack + Tailwind CSS `4.3.3`), React `19.3.1`, TypeScript `strict`.
+2. **External Skills & Anti-Slop (Phase 1.5)**: `impeccable` `v4.13.21` dan `vercel-react-best-practices` `v1.0.0` terpasang di `.agents/skills/` dan terdeteksi aktif di Antigravity. Plugin global `antislop` `v4.1.7` aktif mode `DURING` (session override) pada Phase 2.
+3. **Deduplikasi Playwright MCP (Phase 2 pre-flight)**: Menghapus `.agents/mcp_config.json` duplikat dan mempertahankan satu sumber konfigurasi resmi plugin workspace `.agents/plugins/playwright-mcp/` (`playwright-mcp_playwright`).
+4. **Dependency Phase 2**: Menambahkan hanya `next-themes@0.4.6` (MIT, kompatibel React 19). Tidak menambahkan library animasi/UI kit/3D/database.
+5. **Palet & Aksesibilitas (Phase 2)**:
+   - Light **Celestial Pearl** & Dark **Midnight Nebula** terimplementasi lewat `src/styles/tokens.css`.
+   - Menambahkan `--border-strong` (`#8C7696` light / `#7B6F94` dark) agar batas kontrol interaktif tetap tegas sementara `--border` tetap halus sebagai garis dekoratif.
+   - Mengganti separator `—` pada `metadata.title` menjadi `|` (`Silvana Ovarista | Web Developer`) sesuai Anti-Slop R-02.
+6. **Favicon & Dev Preview**:
+   - Membuat `src/app/icon.svg` untuk mengatasi 404 `/favicon.ico` Phase 1.5.
+   - Membuat `/design-preview` dengan `if (process.env.NODE_ENV !== "development") notFound();` sehingga terverifikasi mengembalikan HTTP `404` pada `pnpm start`.
 
-## Selesai di Phase 1
+## Selesai di Phase 2
 
-- Pemeriksaan environment, OS, shell, Git, Node, dan perlindungan file induk.
-- Instalasi `pnpm@12.31.0` dan scaffold Next.js `16.5.3` di root workspace.
-- Konfigurasi `package.json`, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.editorconfig`, dan `.gitignore`.
-- Implementasi minimal `src/content/profile.ts`, `src/app/layout.tsx`, `src/app/globals.css`, dan `src/app/(professional)/page.tsx`.
-- Pembuatan `AGENTS.md`, empat custom workspace skills di `.agents/skills/`, `docs/architecture.md`, `docs/design-brief.md`, `docs/progress.md`, dan `README.md`.
+- Token sistem desain (`src/styles/tokens.css`), tipografi fluid `Instrument Serif` + `Plus Jakarta Sans` (`src/styles/typography.css`), token & keyframe motion `prefers-reduced-motion` (`src/styles/motion.css`), dan integrasi Tailwind CSS v4 (`src/app/globals.css`).
+- Manajemen tema `next-themes` (`ThemeProvider`, `ThemeSelector`) dengan dukungan `Light`, `Dark`, `System` dan persistensi lokal (`silvanova-theme`).
+- Komponen dasar reusable (`Button`, `TextLink`, `Container`, `SectionHeading`) dan dekorasi celestial 2.5D (`ConstellationFragment`, `CrystalShard`, `AuroraBackground`).
+- `src/app/icon.svg` dan pembaruan minimal `src/app/layout.tsx` & `src/app/(professional)/page.tsx`.
+- Halaman development-only `/design-preview` beserta 6 modul section editorial (`_components/`).
+- Dokumentasi baru `docs/design-system.md`.
 
-## Hasil Verifikasi Aktual
+## Hasil Verifikasi Aktual (Phase 2)
 
-| Pemeriksaan                                                          | Status                | Ringkasan Bukti                                                                                                                                        |
-| -------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm install --frozen-lockfile`                                     | `passed`              | Lockfile up to date, supply-chain policy lulus                                                                                                         |
-| `pnpm check` (`lint`, `typecheck`, `format:check`)                   | `passed`              | 0 error/warning ESLint, `next typegen && tsc --noEmit` lulus, Prettier sesuai                                                                          |
-| `pnpm build`                                                         | `passed`              | Static pages `/` & `/_not-found` ter-build bersih (Next.js 16.5.3 Turbopack)                                                                           |
-| `pnpm dev --port 3105` + cek HTTP `/`                                | `passed`              | HTTP `200`, HTML memuat `Silvana Ovarista`, `Web Developer`, `Project foundation is ready.`, dan `lang="en"`; server uji dihentikan setelah verifikasi |
-| Pemeriksaan browser (viewport `360px` & `1440px`, console, overflow) | `blocked` / `not run` | Chrome remote debugging belum aktif (`DevToolsActivePort` tidak ditemukan)                                                                             |
-| Validasi 4 file skill (path, frontmatter, link relatif)              | `passed`              | Seluruh 4 `SKILL.md` dan 15 link relatif terverifikasi ada; aktivasi otomatis pada sesi baru belum diverifikasi                                        |
-| `git status`, `git diff --check`, ignore rules & audit kebersihan    | `passed`              | Tidak ada error whitespace, ignore rules tepat, 1 lockfile, 0 rute ganda, 0 file lama diubah                                                           |
+| Pemeriksaan                                                                                                                                                   | Status   | Ringkasan Bukti                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aktivasi Skill Phase 1.5 (`project-architecture`, `ui-design`, `content-management`, `code-review`, `impeccable`, `vercel-react-best-practices`, `antislop*`) | `PASSED` | Seluruhnya terdeteksi aktif di sesi Antigravity                                                                                                         |
+| Playwright MCP live (`playwright-mcp_playwright`)                                                                                                             | `PASSED` | Teruji langsung pada `http://localhost:3107/` dan `/design-preview`                                                                                     |
+| Kontras WCAG 2.x (Light & Dark)                                                                                                                               | `PASSED` | Seluruh pasangan teks/muted/primary/secondary/focus lulus ≥4.5:1; `--decorative-gold` & `--border` hanya untuk dekorasi                                 |
+| Font self-hosted (`next/font/google`)                                                                                                                         | `PASSED` | `Instrument Serif` (normal + italic) & `Plus Jakarta Sans` (400–600) berstatus `loaded`                                                                 |
+| Browser test `/design-preview` (Mobile `360x800`, Tablet `768x1024`, Desktop `1440x900` × Light & Dark)                                                       | `PASSED` | 6 kombinasi screenshot terverifikasi; 0 error console, 0 warning, 0 hydration mismatch                                                                  |
+| Multi-width overflow sweep (`320`, `360`, `390`, `768`, `1024`, `1280`, `1440`, `1920`)                                                                       | `PASSED` | `scrollWidth === clientWidth` pada seluruh 8 lebar                                                                                                      |
+| Interaksi tombol & persistensi tema                                                                                                                           | `PASSED` | Toggle `Show Token Details` membuka panel (`aria-expanded="true"`), switch Light/Dark/System menyimpan `localStorage` & bertahan lintas navigasi ke `/` |
+| Verifikasi produksi (`pnpm start --port 3108`)                                                                                                                | `PASSED` | `/` -> HTTP `200`, `/icon.svg` -> HTTP `200`, `/design-preview` -> HTTP **`404`**                                                                       |
+| `pnpm check` & `pnpm build`                                                                                                                                   | `PASSED` | _(Lihat output final di laporan akhir)_                                                                                                                 |
 
 ## Kendala & Catatan
 
-- `pnpm peers check` melaporkan peringatan peer dependency bawaan scaffold untuk `eslint@10.17.0` dari beberapa sub-plugin upstream (`eslint-plugin-import`, `eslint-plugin-jsx-a11y`, `eslint-plugin-react`). Dokumentasi Next.js 16 (`node_modules/next/dist/docs/app/api-reference/config/eslint.md`) mengonfirmasi `eslint-config-next@16.5.3` mendukung ESLint 10 dan peringatan tersebut wajar.
-- Pemeriksaan browser visual (`360px`/`1440px`, console, overflow) belum dijalankan karena Chrome remote debugging belum tersedia pada lingkungan ini.
-- Penemuan otomatis 4 workspace skills baru oleh Antigravity perlu dikonfirmasi pada sesi baru; audit saat ini memverifikasi struktur file, frontmatter, dan isi secara eksplisit.
+- Duplikasi MCP (`playwright` & `playwright-mcp_playwright`) pada sesi ini telah diperbaiki di disk dengan menghapus `.agents/mcp_config.json`; efek hilangnya entri `playwright` lama di daftar tool host akan terlihat pada reload/sesi baru.
+- Skrip CLI `impeccable` tetap tidak digunakan karena folder `scripts/` tidak dipasang di Phase 1.5; review visual dilakukan melalui panduan `craft-floor.md` + screenshot aktual Playwright MCP.
+- Peer dependency warning bawaan scaffold Next.js 16 untuk `eslint@10` tetap tidak berubah dan `pnpm lint` lulus 0 error/warning.
 
 ## Langkah Berikutnya
 
-- Menunggu instruksi eksplisit pengguna untuk **Phase 2 — Design System** (tipografi, palet warna ivory/plum & midnight/lavender, tema light/dark, dan komponen dasar UI).
+- Menunggu evaluasi pengguna atas `/design-preview` dan instruksi eksplisit untuk **Phase 3 — Professional Mode**.

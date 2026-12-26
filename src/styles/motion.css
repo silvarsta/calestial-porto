@@ -1,0 +1,58 @@
+/* Motion Tokens & Accessible Keyframes */
+
+:root {
+  --duration-fast: 150ms;
+  --duration-standard: 250ms;
+  --duration-reveal: 450ms;
+  --duration-section: 650ms;
+  --duration-theme: 400ms;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes celestial-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes celestial-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-reveal {
+    animation: celestial-reveal var(--duration-reveal) var(--ease-standard) both;
+  }
+
+  .motion-float {
+    animation: celestial-float 8s var(--ease-smooth) infinite;
+  }
+
+  body,
+  .theme-surface {
+    transition:
+      background-color var(--duration-theme) var(--ease-smooth),
+      color var(--duration-theme) var(--ease-smooth),
+      border-color var(--duration-theme) var(--ease-smooth);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal,
+  .motion-float {
+    animation: none;
+  }
+}

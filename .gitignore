@@ -23,6 +23,7 @@
 # cache
 .cache/
 .eslintcache
+.playwright-mcp/
 
 # misc
 .DS_Store
