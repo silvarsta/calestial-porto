@@ -1,91 +1,121 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { ProjectRecord } from "@/features/projects/model";
-import { TextLink } from "@/components/ui/text-link";
 
-interface ProjectShowcaseCardProps {
+interface ProjectEditorialCardProps {
   readonly project: ProjectRecord;
-  readonly spanClass: string;
   readonly index: number;
+  readonly variant: "featured" | "secondary";
 }
 
-const TINT_MAP: Record<string, string> = {
-  majadigi: "var(--accent)",
-  "my-safe": "var(--accent-rose)",
-  nutrimate: "var(--decorative-powder-blue)",
-  "authentic-polowijen": "var(--surface)",
-  "sd-pltb": "var(--accent)",
-};
+function getPresentationFrame(projectId: string): { bg: string; glow: string } {
+  switch (projectId) {
+    case "majadigi":
+      return {
+        bg: "var(--frame-lavender)",
+        glow: "rgba(188, 168, 214, 0.28)",
+      };
+    case "my-safe":
+      return {
+        bg: "var(--frame-teal)",
+        glow: "rgba(128, 200, 184, 0.24)",
+      };
+    case "nutrimate":
+      return {
+        bg: "var(--frame-cream)",
+        glow: "rgba(220, 195, 155, 0.28)",
+      };
+    default:
+      return {
+        bg: "var(--frame-blush)",
+        glow: "rgba(234, 178, 195, 0.24)",
+      };
+  }
+}
 
-export function ProjectShowcaseCard({ project, spanClass, index }: ProjectShowcaseCardProps) {
-  const [expanded, setExpanded] = useState(false);
-  const detailsId = `project-details-${project.id}`;
-  const isLayered =
-    project.layoutVariant === "layered-dashboard" && Boolean(project.secondaryImage);
-  const isLandscapeFeature = project.layoutVariant === "landscape-feature";
+function DiagonalArrow({ className = "" }: { readonly className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+    >
+      <path
+        d="M7 17L17 7M17 7H8.5M17 7V15.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ProjectShowcaseCard({ project, index, variant }: ProjectEditorialCardProps) {
   const numberLabel = String(index + 1).padStart(2, "0");
-  const tint = TINT_MAP[project.id] ?? "var(--surface)";
+  const isFeatured = variant === "featured";
+  const isLayered = Boolean(project.secondaryImage) && project.id === "my-safe";
+  const frame = getPresentationFrame(project.id);
 
   return (
-    <article
-      data-project-node={project.id}
-      className={`group relative flex flex-col gap-5 border-t border-[var(--border)] pt-7 transition-colors hover:border-[var(--decorative-line-strong)] ${spanClass}`.trim()}
-    >
-      {/* Constellation milestone node — lights up on hover/focus */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[5px] left-0 h-2.5 w-2.5 rotate-45 border border-[var(--decorative-node)] bg-[var(--background)] transition-[background-color,box-shadow,transform] duration-[var(--duration-fast)] group-focus-within:scale-125 group-focus-within:bg-[var(--decorative-node)] group-hover:scale-125 group-hover:bg-[var(--decorative-node)]"
-        style={{ boxShadow: "0 0 0 0 var(--decorative-node-glow)" }}
-      />
-
-      <div
-        className={`grid grid-cols-1 gap-6 ${
-          isLandscapeFeature ? "lg:grid-cols-12 lg:items-center lg:gap-10" : ""
-        }`}
+    <article className={`group relative flex h-full flex-col ${isFeatured ? "gap-5" : "gap-3.5"}`}>
+      <Link
+        href={`/projects/${project.slug}`}
+        className="flex h-full flex-col gap-4 rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
       >
-        {/* Visual preview with harmonious tint backdrop */}
-        {project.primaryImage ? (
-          <div className={isLandscapeFeature ? "lg:col-span-7" : ""}>
-            {isLayered && project.secondaryImage ? (
-              <div
-                className="relative rounded-[var(--radius-xl)] p-4 pb-12 sm:p-6 sm:pb-16"
-                style={{ backgroundColor: tint }}
-              >
-                <div className="relative aspect-[16/9] w-[92%] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] shadow-[var(--shadow-floating)] transition-transform duration-[var(--duration-standard)] ease-[var(--ease-standard)] group-hover:-translate-y-1">
+        {/* Presentation thumbnail frame */}
+        <div
+          className={`relative w-full overflow-hidden rounded-[16px] transition-[box-shadow,transform] duration-[360ms] ease-[var(--ease-standard)] ${
+            isFeatured
+              ? "aspect-[16/11] flex-1 p-5 sm:p-7 lg:min-h-[380px] lg:aspect-auto"
+              : "aspect-[16/10] p-4 sm:p-5"
+          }`}
+          style={{
+            backgroundColor: frame.bg,
+          }}
+        >
+          {/* Soft project-character ambient glow on hover/focus */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[380ms] group-focus-within:opacity-100 group-hover:opacity-100"
+            style={{
+              background: `radial-gradient(circle at 50% 45%, ${frame.glow} 0%, transparent 72%)`,
+            }}
+          />
+
+          {project.primaryImage ? (
+            isLayered && project.secondaryImage ? (
+              <div className="relative h-full w-full">
+                <div className="relative h-[86%] w-[84%] overflow-hidden rounded-[10px] border border-black/10 bg-[var(--surface-elevated)] shadow-[var(--shadow-floating)] transition-transform duration-[360ms] ease-[var(--ease-standard)] group-focus-within:scale-[1.025] group-hover:scale-[1.025]">
                   <Image
                     src={project.primaryImage.src}
                     alt={project.primaryImage.alt}
                     width={project.primaryImage.width}
                     height={project.primaryImage.height}
-                    loading="eager"
-                    sizes="(max-width: 1024px) 92vw, 560px"
+                    sizes="(max-width: 1024px) 90vw, 440px"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="absolute right-3 bottom-3 aspect-[16/9] w-[52%] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-strong)]/50 bg-[var(--surface-elevated)] shadow-[var(--shadow-floating)] transition-transform duration-[var(--duration-reveal)] ease-[var(--ease-standard)] group-hover:translate-x-1 group-hover:-translate-y-1 sm:right-5 sm:bottom-5">
+                <div className="absolute right-0 bottom-0 h-[62%] w-[54%] overflow-hidden rounded-[10px] border border-black/10 bg-[var(--surface-elevated)] shadow-[var(--shadow-floating)] transition-transform duration-[400ms] ease-[var(--ease-standard)] group-focus-within:translate-x-0.5 group-focus-within:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <Image
                     src={project.secondaryImage.src}
                     alt={project.secondaryImage.alt}
                     width={project.secondaryImage.width}
                     height={project.secondaryImage.height}
-                    loading="eager"
-                    sizes="(max-width: 1024px) 48vw, 300px"
+                    sizes="(max-width: 1024px) 50vw, 260px"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
               </div>
             ) : (
-              <div
-                className="rounded-[var(--radius-xl)] p-3 sm:p-4"
-                style={{ backgroundColor: tint }}
-              >
+              <div className="relative flex h-full w-full items-center justify-center">
                 <div
-                  className={`relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] shadow-[var(--shadow-floating)] transition-transform duration-[var(--duration-standard)] ease-[var(--ease-standard)] group-hover:-translate-y-1 ${
-                    project.layoutVariant === "portrait-mobile"
-                      ? "aspect-[1030/622]"
-                      : "aspect-[16/9]"
+                  className={`relative h-full w-full overflow-hidden rounded-[10px] border border-black/10 shadow-[var(--shadow-floating)] transition-transform duration-[360ms] ease-[var(--ease-standard)] group-focus-within:scale-[1.025] group-hover:scale-[1.025] ${
+                    project.id === "nutrimate" ? "bg-[#fffdf8]" : "bg-[var(--surface-elevated)]"
                   }`}
                 >
                   <Image
@@ -93,98 +123,51 @@ export function ProjectShowcaseCard({ project, spanClass, index }: ProjectShowca
                     alt={project.primaryImage.alt}
                     width={project.primaryImage.width}
                     height={project.primaryImage.height}
-                    loading="eager"
                     sizes={
-                      isLandscapeFeature
-                        ? "(max-width: 1024px) 100vw, 720px"
-                        : "(max-width: 1024px) 100vw, 560px"
+                      isFeatured
+                        ? "(max-width: 1024px) 96vw, 760px"
+                        : "(max-width: 1024px) 96vw, 460px"
                     }
-                    className="h-full w-full object-cover object-top"
+                    className={`h-full w-full ${
+                      project.id === "nutrimate" ? "object-contain p-1" : "object-cover object-top"
+                    }`}
                   />
                 </div>
               </div>
-            )}
-          </div>
-        ) : null}
+            )
+          ) : null}
+        </div>
 
-        {/* Editorial text & controls */}
-        <div className={`flex flex-col gap-3.5 ${isLandscapeFeature ? "lg:col-span-5" : ""}`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="type-label text-[var(--secondary)]">
-              {numberLabel} · {project.category}
+        {/* Clean editorial metadata directly on section background */}
+        <div className="flex flex-col gap-1.5 pt-0.5">
+          <div className="flex items-center gap-2 text-[var(--muted-foreground)]">
+            <span className="font-mono text-xs tracking-wider text-[var(--decorative-gold)]">
+              {numberLabel}
             </span>
-            <span className="font-mono text-xs text-[var(--muted-foreground)]">
-              {project.period}
+            <span aria-hidden="true" className="text-xs opacity-50">
+              /
             </span>
+            <span className="type-label text-[var(--secondary)]">{project.category}</span>
           </div>
 
-          <h3
-            className={
-              isLandscapeFeature
-                ? "type-h2 text-[var(--foreground)]"
-                : "type-h3 text-[var(--foreground)]"
-            }
-          >
-            {project.title}
-          </h3>
-
-          <p className="type-caption text-[var(--primary)]">{project.role}</p>
-
-          <p className="type-body text-[var(--muted-foreground)]">{project.summary}</p>
-
-          <p className="font-mono text-xs text-[var(--muted-foreground)]">
-            {project.skillIds.join(" · ")}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
-            <button
-              type="button"
-              aria-expanded={expanded}
-              aria-controls={detailsId}
-              onClick={() => setExpanded((prev) => !prev)}
-              className="type-button inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 text-[var(--foreground)] transition-[background-color,border-color,transform] duration-[var(--duration-fast)] hover:-translate-y-0.5 hover:border-[var(--primary)]"
+          <div className="flex items-center justify-between gap-4">
+            <h3
+              className={`${
+                isFeatured ? "type-featured-title" : "type-secondary-title"
+              } text-[var(--foreground)] transition-colors duration-[260ms] group-focus-within:text-[var(--primary)] group-hover:text-[var(--primary)]`}
             >
-              {expanded ? "Hide Details" : "Read Case Notes"}
-            </button>
-            {project.liveUrl ? (
-              <TextLink href={project.liveUrl} external>
-                Visit Site
-              </TextLink>
-            ) : null}
-            {project.repoUrl ? (
-              <TextLink href={project.repoUrl} external>
-                Source Code
-              </TextLink>
-            ) : null}
+              {project.title}
+            </h3>
+            <DiagonalArrow className="shrink-0 text-[var(--muted-foreground)] transition-[transform,color] duration-[280ms] ease-[var(--ease-standard)] group-focus-within:translate-x-1 group-focus-within:-translate-y-1 group-focus-within:text-[var(--primary)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--primary)]" />
           </div>
-        </div>
-      </div>
 
-      {expanded ? (
-        <div
-          id={detailsId}
-          className="grid grid-cols-1 gap-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6 md:grid-cols-3"
-        >
-          <div className="flex flex-col gap-1.5">
-            <h4 className="type-label text-[var(--secondary)]">Problem</h4>
-            <p className="type-small text-[var(--muted-foreground)]">{project.problem}</p>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <h4 className="type-label text-[var(--secondary)]">Approach</h4>
-            <p className="type-small text-[var(--muted-foreground)]">{project.solution}</p>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <h4 className="type-label text-[var(--secondary)]">Key Highlights</h4>
-            <ul className="list-disc space-y-1 pl-4">
-              {project.highlights.map((item) => (
-                <li key={item} className="type-small text-[var(--foreground)]">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {isFeatured ? (
+            <p className="type-small line-clamp-2 max-w-[56ch] pt-0.5 text-[var(--muted-foreground)]">
+              {project.summary}
+            </p>
+          ) : null}
         </div>
-      ) : null}
+      </Link>
     </article>
   );
 }

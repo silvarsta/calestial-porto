@@ -9,7 +9,7 @@ interface ScrollRevealProps {
 
 export function ScrollReveal({ children, className = "" }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
+  const [entered, setEntered] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -19,19 +19,19 @@ export function ScrollReveal({ children, className = "" }: ScrollRevealProps) {
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
+    if (rect.top < window.innerHeight * 0.95) {
       return;
     }
 
-    setVisible(false);
+    setEntered(false);
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
+          setEntered(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -20px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -40,8 +40,8 @@ export function ScrollReveal({ children, className = "" }: ScrollRevealProps) {
   return (
     <div
       ref={ref}
-      className={`transition-[opacity,transform] duration-[var(--duration-section)] ease-[var(--ease-standard)] ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+      className={`transition-transform duration-[var(--duration-section)] ease-[var(--ease-standard)] ${
+        entered ? "translate-y-0" : "translate-y-3"
       } ${className}`.trim()}
     >
       {children}

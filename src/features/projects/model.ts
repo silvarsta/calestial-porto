@@ -19,6 +19,7 @@ export interface ProjectRecord {
   readonly slug: string;
   readonly title: string;
   readonly category: string;
+  readonly filterCategory: "Web Development" | "Mobile Application";
   readonly period: string;
   readonly role: string;
   readonly summary: string;
@@ -29,6 +30,7 @@ export interface ProjectRecord {
   readonly experienceId?: string;
   readonly layoutVariant: ProjectLayoutVariant;
   readonly featured: boolean;
+  readonly featuredOrder?: number;
   readonly displayOrder: number;
   readonly published: boolean;
   readonly primaryImage?: ImageAsset;

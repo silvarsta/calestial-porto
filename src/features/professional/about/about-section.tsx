@@ -1,38 +1,43 @@
 import type { Profile } from "@/content/profile";
+import type { EducationRecord } from "@/features/projects/model";
 import { Container } from "@/components/shared/container";
-import { SectionHeading } from "@/components/shared/section-heading";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { TextLink } from "@/components/ui/text-link";
+import { CelestialAstrolabe } from "@/components/celestial/celestial-astrolabe";
+import { FourPointStar } from "@/components/celestial/celestial-primitives";
 
 interface AboutSectionProps {
   readonly profile: Profile;
+  readonly education: readonly EducationRecord[];
 }
 
-const FOCUS_PILLARS = [
-  {
-    id: "web",
-    label: "Frontend & Web",
-    detail: "React, Angular, TypeScript, Tailwind CSS",
-    x: 18,
-    y: 24,
-  },
-  {
-    id: "cms",
-    label: "CMS & Portals",
-    detail: "Laravel MVC, MySQL, structured workflows",
-    x: 74,
-    y: 18,
-  },
-  {
-    id: "ml",
-    label: "Applied ML",
-    detail: "TensorFlow, Keras, edge TF.js inference",
-    x: 28,
-    y: 74,
-  },
-  { id: "nlp", label: "Legal NLP", detail: "IndoLER & IndoLegalBERT research", x: 80, y: 70 },
-] as const;
+export function AboutSection({ profile, education }: AboutSectionProps) {
+  const primaryEdu = education[0];
 
-export function AboutSection({ profile }: AboutSectionProps) {
+  const profileRows = [
+    {
+      label: "Education",
+      value: primaryEdu
+        ? `${primaryEdu.degree}, ${primaryEdu.institution}`
+        : "Informatics Engineering",
+      meta: primaryEdu ? `${primaryEdu.period} · GPA ${primaryEdu.gpa}` : undefined,
+    },
+    {
+      label: "Location",
+      value: profile.location,
+    },
+    {
+      label: "Current Focus",
+      value: "Frontend Architecture, Full-Stack Web & Applied Legal NLP",
+    },
+    {
+      label: "Interests",
+      value: primaryEdu
+        ? primaryEdu.focusAreas.join(" · ")
+        : "Web Development · Software Engineering · Machine Learning · NLP",
+    },
+  ];
+
   return (
     <section
       id="about"
@@ -40,70 +45,77 @@ export function AboutSection({ profile }: AboutSectionProps) {
     >
       <Container className="relative z-[var(--z-content)]">
         <ScrollReveal>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
-            <div className="flex flex-col gap-6 lg:col-span-6">
-              <SectionHeading eyebrow="About Me" title="Code with" italicAccent="quiet clarity" />
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left 55% (7 cols): Personal Editorial Narrative */}
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              <div className="flex flex-col gap-2.5">
+                <span className="type-label text-[var(--secondary)]">About Me</span>
+                <h2 className="type-h2 text-[var(--foreground)]">
+                  Code with <span className="type-italic-accent">quiet clarity</span>
+                </h2>
+              </div>
+
               <p className="type-lead text-[var(--foreground)]">{profile.aboutLead}</p>
-              <blockquote className="border-l border-[var(--decorative-gold)] pl-5 font-serif text-2xl leading-snug italic text-[var(--foreground)] sm:text-[1.7rem]">
+
+              <div className="flex flex-col gap-4">
+                <p className="type-body text-[var(--muted-foreground)]">
+                  My core work centers on{" "}
+                  <span className="font-serif text-[1.15em] italic text-[var(--primary)]">
+                    frontend architecture
+                  </span>{" "}
+                  and full-stack web development using React, Angular, Laravel, TypeScript, and SQL.
+                  I care about clear hierarchy, responsive behavior across devices, and maintainable
+                  component boundaries.
+                </p>
+                <p className="type-body text-[var(--muted-foreground)]">
+                  Alongside web engineering, I bring practical background in{" "}
+                  <span className="font-serif text-[1.15em] italic text-[var(--primary)]">
+                    Machine Learning &amp; NLP
+                  </span>{" "}
+                  through Bangkit Academy and undergraduate legal NLP research, bridging data-driven
+                  models with interfaces people can actually use.
+                </p>
+              </div>
+
+              <blockquote className="border-l border-[var(--decorative-gold)] pl-5 font-serif text-xl leading-snug italic text-[var(--foreground)] sm:text-2xl">
                 &ldquo;{profile.editorialStatement}&rdquo;
               </blockquote>
-              <div className="flex flex-col gap-4 pt-1">
-                {profile.aboutParagraphs.map((paragraph, index) => (
-                  <p key={index} className="type-body text-[var(--muted-foreground)]">
-                    {paragraph}
-                  </p>
-                ))}
+
+              <div className="flex flex-wrap items-center gap-6 pt-1">
+                <TextLink href={profile.cvPath} external>
+                  View Full Resume
+                </TextLink>
+                <TextLink href="#contact">Get in Touch</TextLink>
               </div>
             </div>
 
-            {/* Personal Constellation mapping actual focus disciplines */}
-            <div className="relative lg:col-span-6">
-              <div className="relative min-h-[300px] rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface)]/70 p-6 sm:min-h-[340px] sm:p-8">
-                <svg
-                  aria-hidden="true"
-                  focusable="false"
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  className="pointer-events-none absolute inset-0 h-full w-full"
-                >
-                  <path
-                    d="M 18 24 L 74 18 L 80 70 L 28 74 Z"
-                    stroke="var(--decorative-line)"
-                    strokeWidth="0.45"
-                    fill="none"
-                  />
-                  <path
-                    d="M 18 24 L 80 70"
-                    stroke="var(--decorative-line-soft)"
-                    strokeWidth="0.35"
-                    strokeDasharray="1.8 2"
-                    fill="none"
-                  />
-                </svg>
+            {/* Right 45% (5 cols): Editorial Profile Composition framed by Celestial Astrolabe */}
+            <div className="relative lg:col-span-5">
+              {/* Detailed SVG Celestial Astrolabe behind profile index */}
+              <CelestialAstrolabe className="absolute -top-16 -right-16 h-[340px] w-[340px] opacity-40 sm:h-[400px] sm:w-[400px] lg:-top-20 lg:-right-20 lg:opacity-45" />
 
-                <div className="relative z-10 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-y-16">
-                  {FOCUS_PILLARS.map((pillar, idx) => (
-                    <div
-                      key={pillar.id}
-                      className={`flex flex-col gap-1.5 ${idx === 1 ? "sm:pt-2" : ""} ${idx === 2 ? "sm:pl-4" : ""} ${idx === 3 ? "sm:pt-4" : ""}`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className={`inline-block rotate-45 ${
-                            idx === 0 || idx === 3
-                              ? "h-2.5 w-2.5 bg-[var(--decorative-node)]"
-                              : "h-2 w-2 bg-[var(--secondary)]"
-                          }`}
+              <div className="relative z-10 border-t border-b border-[var(--border)] py-2">
+                <dl className="divide-y divide-[var(--border)]">
+                  {profileRows.map((row) => (
+                    <div key={row.label} className="flex flex-col gap-1.5 py-5">
+                      <dt className="flex items-center gap-2">
+                        <FourPointStar
+                          size={10}
+                          className="shrink-0 text-[var(--decorative-gold)]"
                         />
-                        <h3 className="type-h4 text-[var(--foreground)]">{pillar.label}</h3>
-                      </div>
-                      <p className="type-small pl-5 text-[var(--muted-foreground)]">
-                        {pillar.detail}
-                      </p>
+                        <span className="type-label text-[var(--secondary)]">{row.label}</span>
+                      </dt>
+                      <dd className="pl-[18px] text-[var(--foreground)]">
+                        <p className="type-small font-medium">{row.value}</p>
+                        {row.meta ? (
+                          <p className="mt-0.5 font-mono text-xs text-[var(--muted-foreground)]">
+                            {row.meta}
+                          </p>
+                        ) : null}
+                      </dd>
                     </div>
                   ))}
-                </div>
+                </dl>
               </div>
             </div>
           </div>

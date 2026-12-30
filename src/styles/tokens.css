@@ -1,49 +1,56 @@
-/* Design Tokens: Celestial Pearl (Light) & Midnight Nebula (Dark) */
+/* Design Tokens: Celestial Dawn (Light) & Midnight Celestial (Dark) */
 
 :root {
   color-scheme: light;
 
-  /* Core Color Palette — Celestial Pearl (Light) */
-  --background: #fcfafc;
-  --surface: #f5f0f6;
+  /* Core Color Palette — Soft Celestial Dawn (Light) */
+  --background: #fcf9fa;
+  --surface: #f6f1f6;
   --surface-elevated: #ffffff;
-  --foreground: #302438;
-  --muted-foreground: #67596f;
-  --primary: #843b64;
-  --primary-hover: #6e2f53;
+  --foreground: #292231;
+  --muted-foreground: #655d70;
+  --primary: #934d68;
+  --primary-hover: #7c3d56;
   --primary-foreground: #ffffff;
-  --secondary: #73577c;
-  --accent: #eae4f5;
-  --accent-rose: #f3dfe9;
-  --accent-plum: #eae4f5;
-  --border: #dfd5e3;
-  --border-strong: #8c7696;
-  --focus-ring: #653da5;
+  --secondary: #826594;
+  --accent: #eee7f5;
+  --accent-rose: #f5e2ea;
+  --accent-plum: #ede5f4;
+  --border: #e3d9e6;
+  --border-strong: #9c89a6;
+  --focus-ring: #6b429e;
 
-  /* Decorative Celestial Palette */
-  --decorative-gold: #a4743c;
-  --decorative-lavender: #b8a3e2;
-  --decorative-rose: #cc7fa8;
-  --decorative-powder-blue: #8baad9;
-  --decorative-line: rgba(132, 59, 100, 0.52);
-  --decorative-line-strong: rgba(132, 59, 100, 0.78);
-  --decorative-line-soft: rgba(115, 87, 124, 0.34);
-  --decorative-node: #9a6932;
-  --decorative-node-accent: #843b64;
-  --decorative-node-glow: rgba(132, 59, 100, 0.34);
-  --decorative-dust: rgba(132, 59, 100, 0.48);
+  /* Decorative Celestial Palette (Light — Antique Gold & Deep Rose) */
+  --decorative-gold: #98774b;
+  --decorative-lavender: #9c82bd;
+  --decorative-rose: #be7290;
+  --decorative-powder-blue: #7b96c4;
+  --decorative-line: rgba(147, 77, 104, 0.34);
+  --decorative-line-strong: rgba(152, 119, 75, 0.62);
+  --decorative-line-soft: rgba(130, 101, 148, 0.22);
+  --decorative-node: #98774b;
+  --decorative-node-accent: #934d68;
+  --decorative-node-glow: rgba(152, 119, 75, 0.32);
+  --decorative-dust: rgba(147, 77, 104, 0.38);
 
   /* Editorial Celestial Portrait Tokens */
-  --portrait-backdrop-start: #f5dbe7;
-  --portrait-backdrop-end: #e7dff5;
-  --portrait-orbit: #b68a4c;
-  --portrait-dot: rgba(154, 98, 128, 0.32);
-  --portrait-ambient: rgba(240, 210, 226, 0.55);
+  --portrait-backdrop-start: #f5dce7;
+  --portrait-backdrop-end: #eae1f4;
+  --portrait-orbit: #98774b;
+  --portrait-dot: rgba(147, 77, 104, 0.24);
+  --portrait-ambient: rgba(234, 198, 216, 0.56);
 
-  /* Aurora Layers */
-  --aurora-primary: rgba(212, 198, 240, 0.62);
-  --aurora-secondary: rgba(238, 204, 222, 0.56);
-  --aurora-tertiary: rgba(204, 220, 244, 0.52);
+  /* Project Presentation Frame Backgrounds (Light) */
+  --frame-lavender: #ebe3f3;
+  --frame-teal: #d7ede6;
+  --frame-cream: #f4ebd2;
+  --frame-blush: #f3e1e9;
+  --frame-slate: #e4e9f4;
+
+  /* Aurora & Atmospheric Layers */
+  --aurora-primary: rgba(214, 199, 238, 0.54);
+  --aurora-secondary: rgba(240, 206, 222, 0.5);
+  --aurora-tertiary: rgba(226, 210, 186, 0.38);
 
   /* Crystal 2.5D Material */
   --crystal-facet-1: rgba(226, 216, 246, 0.82);
@@ -51,9 +58,9 @@
   --crystal-facet-3: rgba(176, 162, 222, 0.52);
   --crystal-facet-4: rgba(255, 255, 255, 0.94);
   --crystal-facet-blue: rgba(196, 214, 242, 0.54);
-  --crystal-edge: rgba(180, 138, 84, 0.78);
+  --crystal-edge: rgba(152, 119, 75, 0.76);
   --crystal-highlight: rgba(255, 255, 255, 0.95);
-  --crystal-shadow: rgba(48, 36, 56, 0.2);
+  --crystal-shadow: rgba(41, 34, 49, 0.16);
 
   /* Spacing Scale (4px base) */
   --space-1: 0.25rem;
@@ -68,35 +75,32 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
-  --space-30: 7.5rem;
-  --space-36: 9rem;
-  --space-40: 10rem;
 
   /* Layout & Container */
-  --container-max: 78rem; /* 1248px */
+  --container-max: 82rem; /* 1312px */
   --gutter-mobile: 1.25rem; /* 20px */
   --gutter-tablet: 2.5rem; /* 40px */
   --gutter-desktop: 4rem; /* 64px */
   --section-space-mobile: 4.5rem; /* 72px */
-  --section-space-tablet: 6.5rem; /* 104px */
-  --section-space-desktop: 8.5rem; /* 136px */
+  --section-space-tablet: 6rem; /* 96px */
+  --section-space-desktop: 7.75rem; /* 124px */
 
   /* Border Width & Radius */
   --border-width: 1px;
   --radius-sm: 0.375rem; /* 6px */
   --radius-md: 0.6875rem; /* 11px */
   --radius-lg: 1rem; /* 16px */
-  --radius-xl: 1.5rem; /* 24px */
+  --radius-xl: 1.25rem; /* 20px */
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-subtle: 0 2px 8px -2px rgba(48, 36, 56, 0.06), 0 1px 3px rgba(48, 36, 56, 0.04);
+  --shadow-subtle: 0 2px 10px -2px rgba(41, 34, 49, 0.06), 0 1px 3px rgba(41, 34, 49, 0.04);
   --shadow-floating:
-    0 16px 36px -14px rgba(48, 36, 56, 0.14), 0 4px 12px -4px rgba(132, 59, 100, 0.08);
-  --shadow-hover: 0 10px 24px -10px rgba(132, 59, 100, 0.22), 0 2px 8px -2px rgba(48, 36, 56, 0.08);
-  --shadow-illustration: drop-shadow(0 20px 30px rgba(48, 36, 56, 0.14));
+    0 18px 40px -14px rgba(41, 34, 49, 0.14), 0 4px 12px -4px rgba(147, 77, 104, 0.08);
+  --shadow-hover: 0 14px 30px -10px rgba(147, 77, 104, 0.2), 0 2px 8px -2px rgba(41, 34, 49, 0.08);
+  --shadow-illustration: drop-shadow(0 20px 30px rgba(41, 34, 49, 0.14));
 
-  /* Z-Index Layers */
+  /* Layer Management (01–08) */
   --z-background: 0;
   --z-aurora: 10;
   --z-constellation: 20;
@@ -111,78 +115,85 @@
   --weight-bold: 700;
 
   /* Line Heights */
-  --leading-display: 1.02;
+  --leading-display: 1;
   --leading-heading: 1.08;
   --leading-subheading: 1.24;
-  --leading-body: 1.65;
+  --leading-body: 1.68;
   --leading-label: 1.25;
 
   /* Letter Spacing */
   --tracking-display: -0.028em;
   --tracking-heading: -0.02em;
   --tracking-body: 0em;
-  --tracking-label: 0.08em;
+  --tracking-label: 0.14em;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Core Color Palette — Midnight Nebula (Dark) */
-  --background: #0e0e19;
-  --surface: #191825;
-  --surface-elevated: #242133;
-  --foreground: #f8f5fc;
-  --muted-foreground: #bdb4cb;
-  --primary: #e9aec9;
-  --primary-hover: #f0c2d7;
-  --primary-foreground: #241625;
-  --secondary: #c1afe8;
-  --accent: #272238;
-  --accent-rose: #382538;
-  --accent-plum: #272238;
-  --border: #39334a;
-  --border-strong: #7b6f94;
-  --focus-ring: #dac1ff;
+  /* Core Color Palette — Midnight Celestial (Dark) */
+  --background: #0e0d18;
+  --surface: #151321;
+  --surface-elevated: #1c192b;
+  --foreground: #f7f2f4;
+  --muted-foreground: #c2bbcb;
+  --primary: #eab2c3;
+  --primary-hover: #f3c4d3;
+  --primary-foreground: #261423;
+  --secondary: #bca8d6;
+  --accent: #241f35;
+  --accent-rose: #322132;
+  --accent-plum: #241f35;
+  --border: #2e2940;
+  --border-strong: #6d6187;
+  --focus-ring: #e2c8ff;
 
-  /* Decorative Celestial Palette */
-  --decorative-gold: #ecd4a8;
-  --decorative-lavender: #c9b9ee;
-  --decorative-rose: #ebb6cf;
-  --decorative-powder-blue: #96a8e8;
-  --decorative-line: rgba(201, 185, 238, 0.6);
-  --decorative-line-strong: rgba(236, 212, 168, 0.86);
-  --decorative-line-soft: rgba(201, 185, 238, 0.32);
-  --decorative-node: #f4e0b8;
-  --decorative-node-accent: #e9aec9;
-  --decorative-node-glow: rgba(233, 174, 201, 0.55);
-  --decorative-dust: rgba(233, 174, 201, 0.56);
+  /* Decorative Celestial Palette (Dark — Champagne Gold & Soft Lavender) */
+  --decorative-gold: #dcc39b;
+  --decorative-lavender: #bca8d6;
+  --decorative-rose: #eab2c3;
+  --decorative-powder-blue: #96a8df;
+  --decorative-line: rgba(188, 168, 214, 0.34);
+  --decorative-line-strong: rgba(220, 195, 155, 0.68);
+  --decorative-line-soft: rgba(188, 168, 214, 0.18);
+  --decorative-node: #e5cfa8;
+  --decorative-node-accent: #eab2c3;
+  --decorative-node-glow: rgba(234, 178, 195, 0.45);
+  --decorative-dust: rgba(220, 195, 155, 0.46);
 
   /* Editorial Celestial Portrait Tokens */
-  --portrait-backdrop-start: #322446;
-  --portrait-backdrop-end: #241d38;
-  --portrait-orbit: #ecd4a8;
-  --portrait-dot: rgba(193, 175, 232, 0.3);
-  --portrait-ambient: rgba(108, 78, 168, 0.34);
+  --portrait-backdrop-start: #2e223f;
+  --portrait-backdrop-end: #1e1930;
+  --portrait-orbit: #dcc39b;
+  --portrait-dot: rgba(188, 168, 214, 0.24);
+  --portrait-ambient: rgba(154, 96, 146, 0.28);
 
-  /* Aurora Layers */
-  --aurora-primary: rgba(96, 70, 158, 0.42);
-  --aurora-secondary: rgba(154, 78, 122, 0.3);
-  --aurora-tertiary: rgba(56, 70, 134, 0.34);
+  /* Project Presentation Frame Backgrounds (Dark) */
+  --frame-lavender: #27223a;
+  --frame-teal: #1d3234;
+  --frame-cream: #342c24;
+  --frame-blush: #302131;
+  --frame-slate: #20263a;
+
+  /* Aurora & Atmospheric Layers */
+  --aurora-primary: rgba(94, 70, 148, 0.32);
+  --aurora-secondary: rgba(156, 84, 122, 0.24);
+  --aurora-tertiary: rgba(176, 144, 102, 0.16);
 
   /* Crystal 2.5D Material */
-  --crystal-facet-1: rgba(201, 185, 238, 0.5);
-  --crystal-facet-2: rgba(235, 182, 207, 0.4);
-  --crystal-facet-3: rgba(92, 78, 146, 0.68);
-  --crystal-facet-4: rgba(248, 245, 252, 0.54);
-  --crystal-facet-blue: rgba(142, 162, 228, 0.34);
-  --crystal-edge: rgba(242, 221, 181, 0.86);
-  --crystal-highlight: rgba(255, 252, 255, 0.86);
-  --crystal-shadow: rgba(6, 5, 14, 0.64);
+  --crystal-facet-1: rgba(188, 168, 214, 0.48);
+  --crystal-facet-2: rgba(234, 178, 195, 0.38);
+  --crystal-facet-3: rgba(88, 74, 138, 0.64);
+  --crystal-facet-4: rgba(247, 242, 244, 0.5);
+  --crystal-facet-blue: rgba(142, 162, 224, 0.32);
+  --crystal-edge: rgba(220, 195, 155, 0.82);
+  --crystal-highlight: rgba(255, 252, 255, 0.84);
+  --crystal-shadow: rgba(6, 5, 14, 0.62);
 
   /* Shadows */
-  --shadow-subtle: 0 2px 10px -2px rgba(4, 3, 10, 0.44), 0 1px 3px rgba(4, 3, 10, 0.32);
+  --shadow-subtle: 0 2px 10px -2px rgba(4, 3, 10, 0.45), 0 1px 3px rgba(4, 3, 10, 0.32);
   --shadow-floating:
-    0 18px 40px -14px rgba(4, 3, 10, 0.68), 0 4px 16px -4px rgba(193, 175, 232, 0.14);
-  --shadow-hover: 0 12px 28px -10px rgba(233, 174, 201, 0.24), 0 2px 8px -2px rgba(4, 3, 10, 0.45);
+    0 20px 44px -14px rgba(4, 3, 12, 0.72), 0 4px 16px -4px rgba(188, 168, 214, 0.12);
+  --shadow-hover: 0 16px 36px -10px rgba(234, 178, 195, 0.2), 0 2px 8px -2px rgba(4, 3, 10, 0.48);
   --shadow-illustration: drop-shadow(0 22px 34px rgba(4, 3, 10, 0.58));
 }

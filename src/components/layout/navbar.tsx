@@ -1,44 +1,44 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/shared/container";
 import { ThemeToggleCompact } from "@/features/theme/theme-toggle-compact";
-
-const CREATIVE_MODE_ENABLED = false;
+import { FourPointStar } from "@/components/celestial/celestial-primitives";
 
 const NAV_ITEMS = [
-  { id: "about", label: "About", href: "#about" },
-  { id: "projects", label: "Projects", href: "#projects" },
-  { id: "skills", label: "Skills", href: "#skills" },
-  { id: "journey", label: "Journey", href: "#journey" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "work", label: "Work", href: "/#work" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "skills", label: "Skills", href: "/#skills" },
+  { id: "experience", label: "Experience", href: "/#experience" },
+  { id: "research", label: "Research", href: "/#research" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isProjectsRoute = pathname.startsWith("/projects");
+
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [activeId, setActiveId] = useState<string>("about");
+  const [activeId, setActiveId] = useState<string>("work");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 28);
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setProgress(Math.min(1, Math.max(0, y / maxScroll)));
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((item) => item.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
+    if (!isHome) return;
+    const elements = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
     if (elements.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -50,12 +50,12 @@ export function Navbar() {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: "-22% 0px -58% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
     for (const el of elements) observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -69,17 +69,29 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  const toggleMotion = () => {
+    setMotionPaused((prev) => {
+      const next = !prev;
+      if (next) {
+        document.documentElement.dataset.motion = "paused";
+      } else {
+        delete document.documentElement.dataset.motion;
+      }
+      return next;
+    });
+  };
+
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-[var(--z-sticky)] transition-[background-color,border-color,padding,backdrop-filter,box-shadow] duration-[var(--duration-standard)] ${
         scrolled
-          ? "border-b border-[var(--border)] bg-[var(--background)]/82 py-2 backdrop-blur-md shadow-[var(--shadow-subtle)]"
-          : "border-b border-transparent bg-transparent py-4"
+          ? "border-b border-[var(--border)] bg-[var(--background)]/86 py-2 backdrop-blur-md shadow-[var(--shadow-subtle)]"
+          : "border-b border-transparent bg-transparent py-3.5"
       }`}
     >
       <Container className="flex items-center justify-between gap-4">
-        <a
-          href="#top"
+        <Link
+          href="/#top"
           aria-label="Silvana Ovarista home"
           className="group inline-flex min-h-11 items-center gap-2.5 text-[var(--foreground)]"
         >
@@ -87,13 +99,14 @@ export function Navbar() {
             SO
           </span>
           <span className="type-caption hidden font-medium sm:inline">Silvana Ovarista</span>
-        </a>
+        </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
+            const isActive =
+              (isHome && activeId === item.id) || (isProjectsRoute && item.id === "work");
             return (
-              <a
+              <Link
                 key={item.id}
                 href={item.href}
                 className={`type-nav relative inline-flex min-h-11 items-center gap-1.5 px-3 transition-colors ${
@@ -103,20 +116,34 @@ export function Navbar() {
                 }`}
               >
                 {isActive ? (
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-1.5 w-1.5 rotate-45 bg-[var(--decorative-gold)]"
-                  />
+                  <FourPointStar size={9} className="shrink-0 text-[var(--decorative-gold)]" />
                 ) : null}
                 <span>{item.label}</span>
-              </a>
+                {isActive ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-3 bottom-1.5 left-3 h-px bg-[var(--primary)]"
+                  />
+                ) : null}
+              </Link>
             );
           })}
-          {CREATIVE_MODE_ENABLED ? null : null}
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleMotion}
+            aria-pressed={motionPaused}
+            aria-label={motionPaused ? "Resume ambient motion" : "Pause ambient motion"}
+            title={motionPaused ? "Resume motion" : "Pause motion"}
+            className="type-caption hidden min-h-11 items-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)]/80 px-2.5 text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--foreground)] sm:inline-flex"
+          >
+            {motionPaused ? "Play" : "Pause"}
+          </button>
+
           <ThemeToggleCompact />
+
           <button
             ref={menuButtonRef}
             type="button"
@@ -131,21 +158,6 @@ export function Navbar() {
         </div>
       </Container>
 
-      {/* Thin scroll progress line with moving diamond node */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 left-0 h-px bg-[var(--border)]/45"
-      >
-        <div
-          className="relative h-full bg-[var(--primary)] transition-[width] duration-75"
-          style={{ width: `${(progress * 100).toFixed(2)}%` }}
-        >
-          {progress > 0.01 ? (
-            <span className="absolute -top-[2.5px] -right-[3px] block h-1.5 w-1.5 rotate-45 bg-[var(--decorative-gold)]" />
-          ) : null}
-        </div>
-      </div>
-
       {/* Mobile navigation drawer */}
       {menuOpen ? (
         <nav
@@ -155,9 +167,10 @@ export function Navbar() {
         >
           <Container className="flex flex-col py-4">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive =
+                (isHome && activeId === item.id) || (isProjectsRoute && item.id === "work");
               return (
-                <a
+                <Link
                   key={item.id}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
@@ -167,14 +180,20 @@ export function Navbar() {
                 >
                   <span>{item.label}</span>
                   {isActive ? (
-                    <span
-                      aria-hidden="true"
-                      className="inline-block h-1.5 w-1.5 rotate-45 bg-[var(--decorative-gold)]"
-                    />
+                    <FourPointStar size={10} className="text-[var(--decorative-gold)]" />
                   ) : null}
-                </a>
+                </Link>
               );
             })}
+            <button
+              type="button"
+              onClick={toggleMotion}
+              aria-pressed={motionPaused}
+              className="type-caption mt-3 inline-flex min-h-11 items-center justify-between border-t border-[var(--border)] pt-3 text-left text-[var(--muted-foreground)]"
+            >
+              <span>Ambient Motion</span>
+              <span className="text-[var(--foreground)]">{motionPaused ? "Paused" : "Active"}</span>
+            </button>
           </Container>
         </nav>
       ) : null}

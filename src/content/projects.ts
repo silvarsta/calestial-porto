@@ -5,7 +5,8 @@ export const projects: readonly ProjectRecord[] = [
     id: "majadigi",
     slug: "majadigi",
     title: "Majadigi",
-    category: "Public Service Web Platform",
+    category: "Web Development",
+    filterCategory: "Web Development",
     period: "Feb 2025 – Jun 2025",
     role: "Frontend Engineer Intern @ SEAL",
     summary:
@@ -23,6 +24,7 @@ export const projects: readonly ProjectRecord[] = [
     experienceId: "seal",
     layoutVariant: "landscape-feature",
     featured: true,
+    featuredOrder: 1,
     displayOrder: 1,
     published: true,
     primaryImage: {
@@ -37,7 +39,8 @@ export const projects: readonly ProjectRecord[] = [
     id: "my-safe",
     slug: "my-safe",
     title: "My-Safe",
-    category: "Digital Safe Space & Reporting",
+    category: "Web Application",
+    filterCategory: "Web Development",
     period: "2025",
     role: "Full Stack Web Developer",
     summary:
@@ -54,6 +57,7 @@ export const projects: readonly ProjectRecord[] = [
     skillIds: ["laravel", "php", "mysql", "tailwind"],
     layoutVariant: "layered-dashboard",
     featured: true,
+    featuredOrder: 2,
     displayOrder: 2,
     published: true,
     primaryImage: {
@@ -74,7 +78,8 @@ export const projects: readonly ProjectRecord[] = [
     id: "nutrimate",
     slug: "nutrimate",
     title: "NutriMate",
-    category: "AI Nutrition Mobile App",
+    category: "Mobile App",
+    filterCategory: "Mobile Application",
     period: "Sep 2024 – Dec 2024",
     role: "Machine Learning Cohort @ Bangkit Academy",
     summary:
@@ -92,6 +97,7 @@ export const projects: readonly ProjectRecord[] = [
     experienceId: "bangkit",
     layoutVariant: "portrait-mobile",
     featured: true,
+    featuredOrder: 3,
     displayOrder: 3,
     published: true,
     primaryImage: {
@@ -107,6 +113,7 @@ export const projects: readonly ProjectRecord[] = [
     slug: "authentic-polowijen",
     title: "Authentic Polowijen",
     category: "Cultural CMS & Booking Portal",
+    filterCategory: "Web Development",
     period: "2024",
     role: "Full Stack Web Developer",
     summary:
@@ -122,7 +129,7 @@ export const projects: readonly ProjectRecord[] = [
     ],
     skillIds: ["laravel", "php", "mysql", "bootstrap"],
     layoutVariant: "editorial-photo",
-    featured: true,
+    featured: false,
     displayOrder: 4,
     published: true,
     primaryImage: {
@@ -138,6 +145,7 @@ export const projects: readonly ProjectRecord[] = [
     slug: "sd-pltb",
     title: "SD PLTB Assessment",
     category: "Self-Assessment Web Portal",
+    filterCategory: "Web Development",
     period: "2024",
     role: "Full Stack Web Developer",
     summary:
@@ -153,7 +161,7 @@ export const projects: readonly ProjectRecord[] = [
     ],
     skillIds: ["laravel", "php", "mysql", "tailwind"],
     layoutVariant: "compact-desktop",
-    featured: true,
+    featured: false,
     displayOrder: 5,
     published: true,
     primaryImage: {
