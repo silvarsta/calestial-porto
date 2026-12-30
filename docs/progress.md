@@ -4,7 +4,11 @@
 
 - **Phase 1 — Fondasi Proyek**: Selesai.
 - **Phase 1.5 — Agent Skills & Development Tools Integration**: Selesai.
-- **Phase 2 — Design System & Global Styling**: Selesai; seluruh token, tipografi, tema Light/Dark/System, komponen dasar, dekorasi celestial, favicon, halaman development `/design-preview`, pengujian Playwright MCP 3 viewport × 2 tema + sweep 8 breakpoint, dan verifikasi HTTP 404 produksi lulus. Menunggu evaluasi pengguna sebelum **Phase 3**.
+- **Phase 2 — Design System & Global Styling**: Selesai.
+- **Phase 2.5 — Visual Refinement**: Selesai.
+- **Phase 3 — Professional Mode Full Homepage**: Selesai.
+- **Phase 3.5 — Visual Refinement & Constellation Integration**: Selesai.
+- **Phase 3.6 — Continuous Constellation & Interactive Celestial Motion**: Selesai; sistem satu jalur rasi bintang kontinu berbasis dynamic DOM anchor measurement (`ConstellationCanvas` + `constellation-geometry.ts`), 7 variasi formasi astronomi unik per section, traveling star, occasional shooting star, cursor proximity & restrained whitespace stardust, contextual project highlight, serta verifikasi lintas breakpoint (`360`/`768`/`1440px`) dan kedua tema. Menunggu evaluasi pengguna sebelum **Phase 4**.
 
 ## Keputusan Penting
 

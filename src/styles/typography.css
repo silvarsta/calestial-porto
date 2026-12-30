@@ -2,28 +2,28 @@
 
 .type-display {
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 6.2vw + 1.25rem, 6.5rem); /* ~46px–104px */
+  font-size: clamp(2.75rem, 6vw + 1.2rem, 6.5rem); /* ~44px–104px */
   font-weight: var(--weight-regular);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-display);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
 .type-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.8vw + 1.15rem, 5.25rem); /* ~40px–84px */
+  font-size: clamp(2.35rem, 4.6vw + 1.1rem, 5.25rem); /* ~38px–84px */
   font-weight: var(--weight-regular);
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 
 .type-h2 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.4vw + 1.1rem, 4.25rem); /* ~32px–68px */
+  font-size: clamp(1.95rem, 3.2vw + 1.05rem, 4.25rem); /* ~31px–68px */
   font-weight: var(--weight-regular);
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
+  line-height: 1.12;
+  letter-spacing: -0.016em;
   text-wrap: balance;
 }
 
@@ -101,4 +101,7 @@
   font-family: var(--font-display);
   font-style: italic;
   color: var(--primary);
+  letter-spacing: -0.005em;
+  padding-inline-start: 0.04em;
+  padding-inline-end: 0.08em;
 }

@@ -21,26 +21,39 @@
   --focus-ring: #653da5;
 
   /* Decorative Celestial Palette */
-  --decorative-gold: #be9865;
-  --decorative-lavender: #eae4f5;
-  --decorative-rose: #f3dfe9;
-  --decorative-powder-blue: #e5ebf7;
-  --decorative-line: rgba(115, 87, 124, 0.34);
-  --decorative-node: #be9865;
+  --decorative-gold: #a4743c;
+  --decorative-lavender: #b8a3e2;
+  --decorative-rose: #cc7fa8;
+  --decorative-powder-blue: #8baad9;
+  --decorative-line: rgba(132, 59, 100, 0.52);
+  --decorative-line-strong: rgba(132, 59, 100, 0.78);
+  --decorative-line-soft: rgba(115, 87, 124, 0.34);
+  --decorative-node: #9a6932;
+  --decorative-node-accent: #843b64;
+  --decorative-node-glow: rgba(132, 59, 100, 0.34);
+  --decorative-dust: rgba(132, 59, 100, 0.48);
+
+  /* Editorial Celestial Portrait Tokens */
+  --portrait-backdrop-start: #f5dbe7;
+  --portrait-backdrop-end: #e7dff5;
+  --portrait-orbit: #b68a4c;
+  --portrait-dot: rgba(154, 98, 128, 0.32);
+  --portrait-ambient: rgba(240, 210, 226, 0.55);
 
   /* Aurora Layers */
-  --aurora-primary: rgba(234, 228, 245, 0.72);
-  --aurora-secondary: rgba(243, 223, 233, 0.62);
-  --aurora-tertiary: rgba(229, 235, 247, 0.48);
+  --aurora-primary: rgba(212, 198, 240, 0.62);
+  --aurora-secondary: rgba(238, 204, 222, 0.56);
+  --aurora-tertiary: rgba(204, 220, 244, 0.52);
 
   /* Crystal 2.5D Material */
-  --crystal-facet-1: rgba(234, 228, 245, 0.88);
-  --crystal-facet-2: rgba(243, 223, 233, 0.78);
-  --crystal-facet-3: rgba(193, 175, 232, 0.56);
-  --crystal-facet-4: rgba(255, 255, 255, 0.9);
-  --crystal-edge: rgba(190, 152, 101, 0.72);
-  --crystal-highlight: rgba(255, 255, 255, 0.92);
-  --crystal-shadow: rgba(48, 36, 56, 0.16);
+  --crystal-facet-1: rgba(226, 216, 246, 0.82);
+  --crystal-facet-2: rgba(242, 216, 230, 0.72);
+  --crystal-facet-3: rgba(176, 162, 222, 0.52);
+  --crystal-facet-4: rgba(255, 255, 255, 0.94);
+  --crystal-facet-blue: rgba(196, 214, 242, 0.54);
+  --crystal-edge: rgba(180, 138, 84, 0.78);
+  --crystal-highlight: rgba(255, 255, 255, 0.95);
+  --crystal-shadow: rgba(48, 36, 56, 0.2);
 
   /* Spacing Scale (4px base) */
   --space-1: 0.25rem;
@@ -71,7 +84,7 @@
   /* Border Width & Radius */
   --border-width: 1px;
   --radius-sm: 0.375rem; /* 6px */
-  --radius-md: 0.625rem; /* 10px */
+  --radius-md: 0.6875rem; /* 11px */
   --radius-lg: 1rem; /* 16px */
   --radius-xl: 1.5rem; /* 24px */
   --radius-full: 9999px;
@@ -133,25 +146,38 @@
 
   /* Decorative Celestial Palette */
   --decorative-gold: #ecd4a8;
-  --decorative-lavender: #c1afe8;
-  --decorative-rose: #e9aec9;
-  --decorative-powder-blue: #8d9be0;
-  --decorative-line: rgba(193, 175, 232, 0.34);
-  --decorative-node: #ecd4a8;
+  --decorative-lavender: #c9b9ee;
+  --decorative-rose: #ebb6cf;
+  --decorative-powder-blue: #96a8e8;
+  --decorative-line: rgba(201, 185, 238, 0.6);
+  --decorative-line-strong: rgba(236, 212, 168, 0.86);
+  --decorative-line-soft: rgba(201, 185, 238, 0.32);
+  --decorative-node: #f4e0b8;
+  --decorative-node-accent: #e9aec9;
+  --decorative-node-glow: rgba(233, 174, 201, 0.55);
+  --decorative-dust: rgba(233, 174, 201, 0.56);
+
+  /* Editorial Celestial Portrait Tokens */
+  --portrait-backdrop-start: #322446;
+  --portrait-backdrop-end: #241d38;
+  --portrait-orbit: #ecd4a8;
+  --portrait-dot: rgba(193, 175, 232, 0.3);
+  --portrait-ambient: rgba(108, 78, 168, 0.34);
 
   /* Aurora Layers */
-  --aurora-primary: rgba(83, 62, 134, 0.34);
-  --aurora-secondary: rgba(138, 72, 112, 0.24);
-  --aurora-tertiary: rgba(45, 55, 110, 0.28);
+  --aurora-primary: rgba(96, 70, 158, 0.42);
+  --aurora-secondary: rgba(154, 78, 122, 0.3);
+  --aurora-tertiary: rgba(56, 70, 134, 0.34);
 
   /* Crystal 2.5D Material */
-  --crystal-facet-1: rgba(193, 175, 232, 0.42);
-  --crystal-facet-2: rgba(233, 174, 201, 0.34);
-  --crystal-facet-3: rgba(84, 72, 132, 0.62);
-  --crystal-facet-4: rgba(248, 245, 252, 0.44);
-  --crystal-edge: rgba(236, 212, 168, 0.78);
-  --crystal-highlight: rgba(248, 245, 252, 0.74);
-  --crystal-shadow: rgba(6, 5, 14, 0.56);
+  --crystal-facet-1: rgba(201, 185, 238, 0.5);
+  --crystal-facet-2: rgba(235, 182, 207, 0.4);
+  --crystal-facet-3: rgba(92, 78, 146, 0.68);
+  --crystal-facet-4: rgba(248, 245, 252, 0.54);
+  --crystal-facet-blue: rgba(142, 162, 228, 0.34);
+  --crystal-edge: rgba(242, 221, 181, 0.86);
+  --crystal-highlight: rgba(255, 252, 255, 0.86);
+  --crystal-shadow: rgba(6, 5, 14, 0.64);
 
   /* Shadows */
   --shadow-subtle: 0 2px 10px -2px rgba(4, 3, 10, 0.44), 0 1px 3px rgba(4, 3, 10, 0.32);
