@@ -278,7 +278,7 @@ export function ResearchSection({ research }: ResearchSectionProps) {
             </div>
 
             <div className="flex justify-center lg:col-span-5 lg:justify-end">
-              <CelestialCodex className="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px]" />
+              <CelestialCodex className="w-full max-w-[336px] sm:max-w-[424px] lg:max-w-[492px]" />
             </div>
           </div>
         </ScrollReveal>

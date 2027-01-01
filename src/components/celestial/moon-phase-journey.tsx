@@ -92,8 +92,7 @@ export function MoonPhaseJourney() {
     const tick = (now: number) => {
       const dt = Math.min((now - lastNow) / 1000, 0.05);
       lastNow = now;
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
       if (!paused && orbitRef.current && travelerRef.current) {
         elapsed += dt;
         const len = orbitRef.current.getTotalLength();

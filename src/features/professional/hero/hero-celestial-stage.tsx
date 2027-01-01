@@ -69,11 +69,7 @@ export function HeroCelestialStage({ portrait }: HeroCelestialStageProps) {
     const orbitDurationSec = 48;
 
     const tick = (now: number) => {
-      const paused =
-        prefersReduced ||
-        document.hidden ||
-        !inView ||
-        document.documentElement.dataset.motion === "paused";
+      const paused = prefersReduced || document.hidden || !inView;
 
       if (!paused) {
         curX += (targetX - curX) * 0.06;

@@ -129,7 +129,7 @@ export function StellarHourglass({ className = "" }: StellarHourglassProps) {
     let pointerCurrentY = 0;
 
     const onPointerMove = (e: PointerEvent) => {
-      if (document.documentElement.dataset.motion === "paused" || prefersReduced) return;
+      if (prefersReduced) return;
       const rect = wrap.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -162,8 +162,7 @@ export function StellarHourglass({ className = "" }: StellarHourglassProps) {
       const dt = Math.min((now - lastNow) / 1000, 0.05);
       lastNow = now;
 
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
 
       if (!paused) {
         elapsed += dt;

@@ -35,8 +35,7 @@ export function FloatingPearlOrbit() {
     const start = performance.now();
 
     const tick = (now: number) => {
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
       if (!paused && pathRef.current) {
         const elapsed = (now - start) / 1000;
         const len = pathRef.current.getTotalLength();

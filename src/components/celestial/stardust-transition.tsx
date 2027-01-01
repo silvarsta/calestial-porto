@@ -106,8 +106,7 @@ export function StardustTransition() {
       const dt = Math.min((now - lastNow) / 1000, 0.05);
       lastNow = now;
 
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
       if (!paused) {
         elapsed += dt;
         positionDots(elapsed);

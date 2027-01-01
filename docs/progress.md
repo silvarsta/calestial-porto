@@ -8,7 +8,10 @@
 - **Phase 2.5 — Visual Refinement**: Selesai.
 - **Phase 3 — Professional Mode Full Homepage**: Selesai.
 - **Phase 3.5 — Visual Refinement & Constellation Integration**: Selesai.
-- **Phase 3.6 — Continuous Constellation & Interactive Celestial Motion**: Selesai; sistem satu jalur rasi bintang kontinu berbasis dynamic DOM anchor measurement (`ConstellationCanvas` + `constellation-geometry.ts`), 7 variasi formasi astronomi unik per section, traveling star, occasional shooting star, cursor proximity & restrained whitespace stardust, contextual project highlight, serta verifikasi lintas breakpoint (`360`/`768`/`1440px`) dan kedua tema. Menunggu evaluasi pengguna sebelum **Phase 4**.
+- **Phase 3.6 — Continuous Constellation & Interactive Celestial Motion**: Selesai.
+- **Phase 4.0–4.9 & 4.5.1–4.5.2 — Celestial Editorial Redesign & Semantic Technology Constellation**: Selesai; sistem relasi semantik teknologi (`Technology View` & `Project View`), sinkronisasi koordinat SVG/HTML (`validate-constellation.mjs`), dan showcase proyek asimetris.
+- **Phase 5.1–5.2I — Celestial Astronomy Instrument Collection**: Selesai; Refined Celestial Portrait Hero, Ringed Planet + Floating Pearl Orbit, Stellar Hourglass + Stardust Transition, Moon Phase Journey, Interactive Celestial Compass + sticky Experience & Education, 2.5D Celestial Codex + 4-stage Knowledge Journey + Editorial Research Findings, dan Celestial Horizon + 3-column Footer.
+- **Phase 5.3 — Professional Landing Final Polish**: Selesai; compact celestial sun/moon theme switcher (hanya `light` / `dark`, default `dark`, migrasi legacy `system` -> `dark`), penghapusan manual pause animation beserta seluruh selector/handler eksklusifnya (tetap menghormati `prefers-reduced-motion`, `document.hidden`, dan offscreen `IntersectionObserver`), penyempurnaan Selected Work 12-column editorial gallery, serta audit responsif (`360`–`1920px`) & konsistensi Light/Dark mode. Siap menuju **Phase 6**.
 
 ## Keputusan Penting
 

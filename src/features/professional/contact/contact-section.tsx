@@ -67,9 +67,7 @@ export function ContactSection({ profile, socialLinks }: ContactSectionProps) {
   };
 
   const handleBackToTop = () => {
-    const reduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      document.documentElement.dataset.motion === "paused";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
   };
 

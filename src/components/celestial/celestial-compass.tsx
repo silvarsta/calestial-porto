@@ -109,13 +109,11 @@ export function CelestialCompass({
     const el = needleRef.current;
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const paused = document.documentElement.dataset.motion === "paused";
     const current = angleRef.current ?? targetAngle;
     const next = current + shortestDelta(current, targetAngle);
     angleRef.current = next;
 
-    el.style.transition =
-      reduced || paused ? "none" : "transform 820ms cubic-bezier(0.22, 1, 0.36, 1)";
+    el.style.transition = reduced ? "none" : "transform 820ms cubic-bezier(0.22, 1, 0.36, 1)";
     el.style.transform = `rotate(${next.toFixed(1)}deg)`;
   }, [targetAngle]);
 
@@ -141,8 +139,7 @@ export function CelestialCompass({
     const tick = (now: number) => {
       const dt = Math.min((now - lastNow) / 1000, 0.05);
       lastNow = now;
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
       if (!paused && orbitRef.current && orbiterRef.current) {
         elapsed += dt;
         const len = orbitRef.current.getTotalLength();

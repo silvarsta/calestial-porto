@@ -74,8 +74,7 @@ export function NeuralDissolutionTransition() {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastNow) / 1000);
       lastNow = now;
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
       if (!paused) {
         elapsed += dt;
         update(elapsed);

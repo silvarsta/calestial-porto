@@ -33,8 +33,7 @@ export function AstronomicalStarMap() {
     const start = performance.now();
 
     const tick = (now: number) => {
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
       if (!paused && horizonRef.current && tracerRef.current) {
         const len = horizonRef.current.getTotalLength();
         if (len > 40) {

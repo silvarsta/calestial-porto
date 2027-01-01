@@ -42,8 +42,7 @@ export function SaturnPlanet({ className = "" }: SaturnPlanetProps) {
     const start = performance.now();
 
     const tick = (now: number) => {
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
       if (!paused && backRingRef.current && frontRingRef.current) {
         const elapsed = (now - start) / 1000;
 

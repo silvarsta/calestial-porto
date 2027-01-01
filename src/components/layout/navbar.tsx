@@ -24,7 +24,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("work");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [motionPaused, setMotionPaused] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -68,18 +67,6 @@ export function Navbar() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
-
-  const toggleMotion = () => {
-    setMotionPaused((prev) => {
-      const next = !prev;
-      if (next) {
-        document.documentElement.dataset.motion = "paused";
-      } else {
-        delete document.documentElement.dataset.motion;
-      }
-      return next;
-    });
-  };
 
   return (
     <header
@@ -131,17 +118,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleMotion}
-            aria-pressed={motionPaused}
-            aria-label={motionPaused ? "Resume ambient motion" : "Pause ambient motion"}
-            title={motionPaused ? "Resume motion" : "Pause motion"}
-            className="type-caption hidden min-h-11 items-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)]/80 px-2.5 text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--foreground)] sm:inline-flex"
-          >
-            {motionPaused ? "Play" : "Pause"}
-          </button>
-
           <ThemeToggleCompact />
 
           <button
@@ -185,15 +161,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <button
-              type="button"
-              onClick={toggleMotion}
-              aria-pressed={motionPaused}
-              className="type-caption mt-3 inline-flex min-h-11 items-center justify-between border-t border-[var(--border)] pt-3 text-left text-[var(--muted-foreground)]"
-            >
-              <span>Ambient Motion</span>
-              <span className="text-[var(--foreground)]">{motionPaused ? "Paused" : "Active"}</span>
-            </button>
           </Container>
         </nav>
       ) : null}

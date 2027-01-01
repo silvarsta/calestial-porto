@@ -127,9 +127,16 @@
   --codex-ink: rgba(104, 75, 122, 0.42);
   --codex-highlight-rose: rgba(201, 133, 160, 0.48);
   --codex-highlight-gold: rgba(147, 107, 55, 0.36);
+  --codex-highlight-lav: rgba(130, 101, 148, 0.38);
   --codex-bookmark: #914d69;
+  --codex-bookmark-light: #c985a0;
+  --codex-bookmark-dark: #632d45;
+  --codex-crystal-a: #f4d8e4;
+  --codex-crystal-b: #c985a0;
+  --codex-crystal-c: #7c5c94;
+  --codex-spine-glow: rgba(203, 166, 113, 0.32);
   --codex-node-fill: #fffaf4;
-  --codex-shadow: rgba(41, 34, 49, 0.14);
+  --codex-shadow: rgba(104, 75, 122, 0.22);
 
   /* Crystal 2.5D Material */
   --crystal-facet-1: rgba(226, 216, 246, 0.82);
@@ -334,9 +341,16 @@
   --codex-ink: rgba(70, 50, 90, 0.45);
   --codex-highlight-rose: rgba(201, 118, 152, 0.52);
   --codex-highlight-gold: rgba(196, 158, 98, 0.44);
-  --codex-bookmark: #c985a0;
+  --codex-highlight-lav: rgba(169, 153, 206, 0.46);
+  --codex-bookmark: #b86c8b;
+  --codex-bookmark-light: #eab2c3;
+  --codex-bookmark-dark: #6d344e;
+  --codex-crystal-a: #fff0f6;
+  --codex-crystal-b: #e5a5bc;
+  --codex-crystal-c: #8e74b8;
+  --codex-spine-glow: rgba(242, 220, 181, 0.34);
   --codex-node-fill: #241932;
-  --codex-shadow: rgba(4, 3, 12, 0.56);
+  --codex-shadow: rgba(42, 24, 58, 0.44);
 
   /* Crystal 2.5D Material */
   --crystal-facet-1: rgba(188, 168, 214, 0.48);

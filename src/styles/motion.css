@@ -338,7 +338,7 @@
   }
 }
 
-/* Honor both system reduced-motion preference and user Pause Motion toggle */
+/* Honor system reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   .motion-reveal,
   .motion-reveal-delay-1,
@@ -368,28 +368,4 @@
   .motion-silk-front {
     animation: none !important;
   }
-}
-
-[data-motion="paused"] .motion-float,
-[data-motion="paused"] .motion-float-alt,
-[data-motion="paused"] .motion-orbit-cw,
-[data-motion="paused"] .motion-orbit-ccw,
-[data-motion="paused"] .motion-orbit-body-a,
-[data-motion="paused"] .motion-orbit-body-b,
-[data-motion="paused"] .motion-twinkle-a,
-[data-motion="paused"] .motion-twinkle-b,
-[data-motion="paused"] .motion-twinkle-c,
-[data-motion="paused"] .motion-glow-breathe,
-[data-motion="paused"] .motion-data-flow,
-[data-motion="paused"] .motion-shooting-cycle,
-[data-motion="paused"] .motion-shooting-cycle-slow,
-[data-motion="paused"] .motion-cloud-slow,
-[data-motion="paused"] .motion-cloud-mid,
-[data-motion="paused"] .motion-telescope-sway,
-[data-motion="paused"] .motion-window-warmth,
-[data-motion="paused"] .motion-lens-glint,
-[data-motion="paused"] .motion-silk-back,
-[data-motion="paused"] .motion-silk-middle,
-[data-motion="paused"] .motion-silk-front {
-  animation-play-state: paused !important;
 }

@@ -200,8 +200,7 @@ export function ConstellationCanvasMap({
     const start = performance.now();
 
     const tick = (now: number) => {
-      const paused =
-        document.hidden || !inView || document.documentElement.dataset.motion === "paused";
+      const paused = document.hidden || !inView;
       if (!paused) {
         const t = (now - start) / 1000;
         let index = 0;

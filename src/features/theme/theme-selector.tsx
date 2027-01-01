@@ -3,12 +3,11 @@
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
-type ThemeOption = "light" | "dark" | "system";
+type ThemeOption = "light" | "dark";
 
 const THEME_OPTIONS: readonly { readonly value: ThemeOption; readonly label: string }[] = [
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
 ];
 
 const emptySubscribe = () => () => {};
@@ -26,13 +25,10 @@ interface ThemeSelectorProps {
 }
 
 export function ThemeSelector({ className = "" }: ThemeSelectorProps) {
-  const { theme, resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const mounted = useIsMounted();
 
-  const selectedTheme: ThemeOption =
-    mounted && (theme === "light" || theme === "dark" || theme === "system") ? theme : "system";
-  const resolvedLabel =
-    mounted && (resolvedTheme === "light" || resolvedTheme === "dark") ? resolvedTheme : "system";
+  const selectedTheme: ThemeOption = mounted && theme === "light" ? "light" : "dark";
 
   return (
     <div className={`inline-flex flex-col gap-1.5 ${className}`.trim()}>
@@ -62,7 +58,7 @@ export function ThemeSelector({ className = "" }: ThemeSelectorProps) {
         })}
       </div>
       <p className="type-caption text-[var(--muted-foreground)]" aria-live="polite">
-        Active: {mounted ? `${selectedTheme} (resolved: ${resolvedLabel})` : "detecting theme"}
+        Active: {mounted ? selectedTheme : "dark"}
       </p>
     </div>
   );
