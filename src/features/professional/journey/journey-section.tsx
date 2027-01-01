@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type {
   CertificationRecord,
   EducationRecord,
@@ -9,6 +9,7 @@ import type {
 import { Container } from "@/components/shared/container";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { FourPointStar } from "@/components/celestial/celestial-primitives";
+import { CelestialCompass } from "@/components/celestial/celestial-compass";
 
 interface JourneySectionProps {
   readonly experiences: readonly ExperienceRecord[];
@@ -18,208 +19,211 @@ interface JourneySectionProps {
 
 export function JourneySection({ experiences, education, certifications }: JourneySectionProps) {
   const [openId, setOpenId] = useState<string | null>(experiences[0]?.id ?? null);
-  const listRef = useRef<HTMLDivElement>(null);
-  const lightDotRef = useRef<HTMLSpanElement>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  // Subtle scroll-linked light marker travelling along the left Celestial Journey spine
-  useEffect(() => {
-    const listEl = listRef.current;
-    const dotEl = lightDotRef.current;
-    if (!listEl || !dotEl) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const update = () => {
-      const rect = listEl.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = Math.min(1, Math.max(0, (vh * 0.55 - rect.top) / Math.max(1, rect.height)));
-      dotEl.style.top = `${(progress * 100).toFixed(1)}%`;
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
+  const handleToggle = (id: string) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
 
   return (
-    <section
-      id="experience"
-      className="relative scroll-mt-24 overflow-x-clip py-[var(--section-space-mobile)] md:py-[var(--section-space-tablet)] lg:py-[var(--section-space-desktop)]"
-    >
-      {/* Subtle cropped orbital arc in right margin */}
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="0 0 280 420"
-        fill="none"
-        className="pointer-events-none absolute top-12 right-0 hidden h-[360px] w-[220px] opacity-40 lg:block"
-      >
-        <path
-          d="M 280 20 A 220 200 0 0 0 110 400"
-          stroke="var(--decorative-line-soft)"
-          strokeWidth="1"
-          strokeDasharray="4 7"
-        />
-      </svg>
+    <section id="experience" className="relative scroll-mt-24 py-6 md:py-8 lg:py-10">
+      <Container className="relative z-[var(--z-content)]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* Left Column (~38%): Editorial Introduction + Interactive Celestial Compass (sticky on desktop) */}
+          <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+            <ScrollReveal>
+              <div className="flex flex-col gap-3">
+                <span className="type-label text-[var(--secondary)]">
+                  A Journey Written in Stars
+                </span>
+                <h2 className="type-h2 text-[var(--foreground)]">
+                  Experience &amp; <span className="type-italic-accent">Education</span>
+                </h2>
+                <p className="type-small max-w-[38ch] text-[var(--muted-foreground)]">
+                  Internships, machine learning cohorts, teaching assistance, and academic
+                  foundations charting a steady engineering trajectory.
+                </p>
+              </div>
+            </ScrollReveal>
 
-      <Container className="relative z-[var(--z-content)] flex flex-col gap-12">
-        <ScrollReveal>
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="flex flex-col gap-2.5">
-              <span className="type-label text-[var(--secondary)]">Trajectory</span>
-              <h2 className="type-h2 text-[var(--foreground)]">
-                Experience &amp; <span className="type-italic-accent">Education</span>
-              </h2>
+            <div className="flex justify-center pt-1 lg:justify-start">
+              <CelestialCompass
+                experiences={experiences}
+                activeId={openId}
+                hoveredId={hoveredId}
+                onSelectExperience={(id) => setOpenId(id)}
+                className="w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[340px]"
+              />
             </div>
-            <p className="type-small max-w-[44ch] text-[var(--muted-foreground)]">
-              Internships, applied machine learning cohorts, teaching assistance, and academic
-              foundations indexed chronologically.
-            </p>
           </div>
-        </ScrollReveal>
 
-        {/* Compact Editorial Experience Index with left Celestial Journey line */}
-        <div ref={listRef} className="relative pl-7 sm:pl-9">
-          {/* Vertical thin champagne spine */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-3 bottom-3 left-[7px] w-px bg-gradient-to-b from-[var(--decorative-line-soft)] via-[var(--decorative-line-strong)] to-[var(--decorative-line-soft)]"
-          />
+          {/* Right Column (~62%): Chronological Experience List + Education + Certifications */}
+          <div className="flex flex-col gap-12 lg:col-span-7">
+            {/* Professional Experience */}
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-2">
+                <FourPointStar size={11} className="text-[var(--decorative-gold)]" />
+                <span className="type-label text-[var(--secondary)]">Professional Experience</span>
+              </div>
 
-          {/* Scroll-linked traveling glow dot */}
-          <span
-            ref={lightDotRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[4px] h-[7px] w-[7px] -translate-y-1/2 rounded-full bg-[var(--decorative-gold)] shadow-[0_0_10px_var(--decorative-node-glow)] transition-[top] duration-150"
-            style={{ top: "0%" }}
-          />
+              <div className="relative pl-7 sm:pl-9">
+                {/* Continuous thin vertical golden journey spine */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-5 bottom-5 left-[9px] w-px bg-gradient-to-b from-[var(--decorative-line-soft)] via-[var(--decorative-line-strong)] to-[var(--decorative-line-soft)]"
+                />
 
-          <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
-            {experiences.map((exp) => {
-              const isOpen = openId === exp.id;
-              const panelId = `exp-panel-${exp.id}`;
+                <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+                  {experiences.map((exp) => {
+                    const isOpen = openId === exp.id;
+                    const panelId = `exp-panel-${exp.id}`;
 
-              return (
-                <article key={exp.id} className="relative py-5 sm:py-6">
-                  {/* Star marker on left journey line */}
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute top-7 -left-[28px] flex h-3.5 w-3.5 items-center justify-center transition-transform duration-200 sm:-left-[36px] ${
-                      isOpen
-                        ? "scale-125 text-[var(--decorative-gold)]"
-                        : "scale-95 text-[var(--muted-foreground)] opacity-55"
-                    }`}
-                  >
-                    <FourPointStar size={12} />
-                  </span>
-
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenId(isOpen ? null : exp.id)}
-                    className="group grid w-full grid-cols-1 items-baseline gap-2 text-left lg:grid-cols-[20%_58%_22%] lg:gap-4"
-                  >
-                    <span className="font-mono text-xs tracking-wide text-[var(--secondary)]">
-                      {exp.period}
-                    </span>
-
-                    <div className="flex flex-col gap-0.5">
-                      <h3 className="font-serif text-2xl leading-snug text-[var(--foreground)] transition-colors group-hover:text-[var(--primary)] sm:text-[1.75rem]">
-                        {exp.role}
-                      </h3>
-                      <p className="type-small text-[var(--muted-foreground)]">
-                        {exp.organization}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-start pt-1 lg:justify-end lg:pt-0">
-                      <span className="type-caption inline-flex items-center gap-2 text-[var(--primary)]">
-                        <span>{isOpen ? "Hide Details" : "View Details"}</span>
-                        <span aria-hidden="true" className="font-mono text-base leading-none">
-                          {isOpen ? "−" : "+"}
+                    return (
+                      <article
+                        key={exp.id}
+                        onMouseEnter={() => setHoveredId(exp.id)}
+                        onMouseLeave={() => setHoveredId((prev) => (prev === exp.id ? null : prev))}
+                        className="relative py-5 sm:py-6"
+                      >
+                        {/* Minimalist celestial spine marker (active 4-point star vs inactive circle) */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-7 -left-[28px] flex h-5 w-5 items-center justify-center rounded-full bg-[var(--background)] sm:-left-[36px]"
+                        >
+                          {isOpen ? (
+                            <FourPointStar
+                              size={13}
+                              className="text-[var(--primary)] drop-shadow-[0_0_6px_var(--decorative-node-glow)]"
+                            />
+                          ) : (
+                            <span className="h-2 w-2 rounded-full border border-[var(--decorative-gold)] bg-[var(--surface-elevated)]" />
+                          )}
                         </span>
+
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          onFocus={() => setHoveredId(exp.id)}
+                          onBlur={() => setHoveredId((prev) => (prev === exp.id ? null : prev))}
+                          onClick={() => handleToggle(exp.id)}
+                          className="group flex w-full flex-col gap-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-mono text-xs tracking-wide text-[var(--secondary)]">
+                              {exp.period}
+                            </span>
+                            <span className="type-caption inline-flex items-center gap-1.5 text-[var(--primary)]">
+                              <span>{isOpen ? "Hide Details" : "View Details"}</span>
+                              <span
+                                aria-hidden="true"
+                                className="font-mono text-sm leading-none transition-transform duration-250"
+                              >
+                                {isOpen ? "−" : "+"}
+                              </span>
+                            </span>
+                          </div>
+
+                          <h3
+                            className={`font-serif text-[1.45rem] leading-snug transition-colors sm:text-[1.72rem] ${
+                              isOpen
+                                ? "text-[var(--primary)]"
+                                : "text-[var(--foreground)] group-hover:text-[var(--primary)]"
+                            }`}
+                          >
+                            {exp.role}
+                          </h3>
+                          <p className="type-small text-[var(--muted-foreground)]">
+                            {exp.organization}
+                          </p>
+                        </button>
+
+                        {isOpen ? (
+                          <div id={panelId} className="motion-reveal mt-4 flex flex-col gap-3.5">
+                            <p className="type-body text-[var(--muted-foreground)]">
+                              {exp.summary}
+                            </p>
+                            <ul className="list-disc space-y-1.5 pl-5">
+                              {exp.contributions.map((item) => (
+                                <li key={item} className="type-small text-[var(--foreground)]">
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                            {exp.skillIds.length > 0 ? (
+                              <p className="font-mono text-xs text-[var(--secondary)]">
+                                {exp.skillIds.join(" · ")}
+                              </p>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Integrated Education Band */}
+            {education.length > 0 ? (
+              <div
+                id="education"
+                className="flex flex-col gap-4 border-t border-[var(--border)] pt-8"
+              >
+                <div className="flex items-center gap-2">
+                  <FourPointStar size={11} className="text-[var(--decorative-gold)]" />
+                  <span className="type-label text-[var(--secondary)]">Education</span>
+                </div>
+
+                {education.map((edu) => (
+                  <div key={edu.id} className="flex flex-col gap-2">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-serif text-2xl text-[var(--foreground)] sm:text-[1.65rem]">
+                        {edu.degree}
+                      </h3>
+                      <span className="font-mono text-xs text-[var(--secondary)]">
+                        {edu.period}
                       </span>
                     </div>
-                  </button>
-
-                  {isOpen ? (
-                    <div
-                      id={panelId}
-                      className="motion-reveal mt-4 grid grid-cols-1 gap-4 pt-3 lg:grid-cols-[20%_58%_22%] lg:gap-4"
-                    >
-                      <div className="hidden lg:block" />
-                      <div className="flex flex-col gap-3.5 lg:col-span-2">
-                        <p className="type-body text-[var(--muted-foreground)]">{exp.summary}</p>
-                        <ul className="list-disc space-y-1.5 pl-5">
-                          {exp.contributions.map((item) => (
-                            <li key={item} className="type-small text-[var(--foreground)]">
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                        {exp.skillIds.length > 0 ? (
-                          <p className="font-mono text-xs text-[var(--secondary)]">
-                            {exp.skillIds.join(" · ")}
-                          </p>
-                        ) : null}
-                      </div>
-                    </div>
-                  ) : null}
-                </article>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Integrated Education & Certifications Editorial Footer Row */}
-        <div
-          id="education"
-          className="grid grid-cols-1 gap-8 border-t border-[var(--border)] pt-8 lg:grid-cols-12 lg:gap-12"
-        >
-          {education.map((edu) => (
-            <div key={edu.id} className="flex flex-col gap-2.5 lg:col-span-6">
-              <div className="flex items-center gap-2">
-                <FourPointStar size={11} className="text-[var(--decorative-gold)]" />
-                <span className="type-label text-[var(--secondary)]">Education</span>
-              </div>
-              <h3 className="type-h3 text-[var(--foreground)]">{edu.degree}</h3>
-              <p className="type-small text-[var(--muted-foreground)]">
-                {edu.institution} · {edu.period}
-              </p>
-              <p className="font-serif text-xl italic text-[var(--primary)]">GPA {edu.gpa}</p>
-              <p className="type-caption text-[var(--muted-foreground)]">
-                {edu.focusAreas.join(" · ")}
-              </p>
-            </div>
-          ))}
-
-          {certifications.length > 0 ? (
-            <div className="flex flex-col gap-3 lg:col-span-6">
-              <div className="flex items-center gap-2">
-                <FourPointStar size={11} className="text-[var(--decorative-gold)]" />
-                <span className="type-label text-[var(--secondary)]">Certifications</span>
-              </div>
-              <ul className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
-                {certifications.map((cert) => (
-                  <li
-                    key={cert.id}
-                    className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-                  >
-                    <span className="type-small font-medium text-[var(--foreground)]">
-                      {cert.title}
-                    </span>
-                    <span className="type-caption shrink-0 text-[var(--muted-foreground)]">
-                      {cert.issuer}
-                    </span>
-                  </li>
+                    <p className="type-small text-[var(--muted-foreground)]">
+                      {edu.institution} ·{" "}
+                      <span className="font-serif text-base italic text-[var(--primary)]">
+                        GPA {edu.gpa}
+                      </span>
+                    </p>
+                    <p className="type-caption text-[var(--muted-foreground)]">
+                      {edu.focusAreas.join(" · ")}
+                    </p>
+                  </div>
                 ))}
-              </ul>
-            </div>
-          ) : null}
+              </div>
+            ) : null}
+
+            {/* Integrated Certifications List */}
+            {certifications.length > 0 ? (
+              <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-8">
+                <div className="flex items-center gap-2">
+                  <FourPointStar size={11} className="text-[var(--decorative-gold)]" />
+                  <span className="type-label text-[var(--secondary)]">Certifications</span>
+                </div>
+                <ul className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+                  {certifications.map((cert) => (
+                    <li
+                      key={cert.id}
+                      className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                    >
+                      <span className="type-small font-medium text-[var(--foreground)]">
+                        {cert.title}
+                      </span>
+                      <span className="type-caption shrink-0 text-[var(--muted-foreground)]">
+                        {cert.issuer}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
         </div>
       </Container>
     </section>

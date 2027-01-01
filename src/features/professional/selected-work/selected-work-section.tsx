@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ProjectRecord } from "@/features/projects/model";
 import { Container } from "@/components/shared/container";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
-import { SelectedWorkConstellation } from "@/components/celestial/selected-work-constellation";
+import { SaturnPlanet } from "@/components/celestial/saturn-planet";
 import { ProjectShowcaseCard } from "./project-showcase-card";
 
 interface SelectedWorkSectionProps {
@@ -20,13 +20,13 @@ export function SelectedWorkSection({ projects, totalProjectCount }: SelectedWor
   return (
     <section
       id="work"
-      className="relative scroll-mt-24 overflow-x-clip py-[var(--section-space-mobile)] md:py-[var(--section-space-tablet)] lg:py-[var(--section-space-desktop)]"
+      className="relative scroll-mt-24 overflow-x-clip pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-16 lg:pb-10"
     >
       <Container className="relative z-[var(--z-content)] flex flex-col gap-10 lg:gap-12">
-        {/* Section Header: Eyebrow + Selected Work (left) + Asymmetric Constellation (right) + Thin Divider */}
+        {/* Section Header: Left Eyebrow + Selected Work + Right Miniature Celestial Planet + Fading Divider */}
         <ScrollReveal>
-          <div className="flex flex-col gap-6">
-            <div className="flex items-end justify-between gap-6">
+          <div className="flex flex-col gap-5">
+            <div className="flex items-end justify-between gap-4">
               <div className="flex flex-col gap-2.5">
                 <span className="type-label text-[var(--secondary)]">Portfolio</span>
                 <h2 className="type-h2 text-[var(--foreground)]">
@@ -34,14 +34,17 @@ export function SelectedWorkSection({ projects, totalProjectCount }: SelectedWor
                 </h2>
               </div>
 
-              <SelectedWorkConstellation className="hidden w-[220px] shrink-0 sm:block md:w-[270px]" />
+              <SaturnPlanet className="w-[82px] shrink-0 sm:w-[116px] lg:w-[148px]" />
             </div>
 
-            <div aria-hidden="true" className="h-px w-full bg-[var(--border)]" />
+            <div
+              aria-hidden="true"
+              className="h-px w-full bg-gradient-to-r from-[var(--border)] via-[var(--border)] to-transparent opacity-80"
+            />
           </div>
         </ScrollReveal>
 
-        {/* Exact Asymmetric 60/40 Editorial Grid on Desktop; Featured Full + 2 Cols on Tablet; Stacked on Mobile */}
+        {/* Exact Asymmetric 60/40 Editorial Grid */}
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.52fr)_minmax(0,1fr)] lg:gap-[clamp(24px,2.5vw,40px)]">
           <div className="flex flex-col">
             <ProjectShowcaseCard project={featured} index={0} variant="featured" />

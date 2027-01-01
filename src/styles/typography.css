@@ -9,6 +9,16 @@
   text-wrap: balance;
 }
 
+.type-hero-wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(4.25rem, 7.8vw + 1.15rem, 9.5rem); /* ~68px–152px */
+  font-weight: var(--weight-regular);
+  line-height: 0.94;
+  letter-spacing: -0.022em;
+  color: var(--primary);
+}
+
 .type-display {
   font-family: var(--font-display);
   font-size: clamp(2.65rem, 4.8vw + 1rem, 5.5rem); /* ~42px–88px */

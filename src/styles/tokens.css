@@ -3,14 +3,14 @@
 :root {
   color-scheme: light;
 
-  /* Core Color Palette — Soft Celestial Dawn (Light) */
-  --background: #fcf9fa;
-  --surface: #f6f1f6;
+  /* Core Color Palette — Pearl Celestial Silk (Light) */
+  --background: #fcfafb;
+  --surface: #f7f2f6;
   --surface-elevated: #ffffff;
-  --foreground: #292231;
+  --foreground: #282130;
   --muted-foreground: #655d70;
-  --primary: #934d68;
-  --primary-hover: #7c3d56;
+  --primary: #914b68;
+  --primary-hover: #7a3c56;
   --primary-foreground: #ffffff;
   --secondary: #826594;
   --accent: #eee7f5;
@@ -51,6 +51,85 @@
   --aurora-primary: rgba(214, 199, 238, 0.54);
   --aurora-secondary: rgba(240, 206, 222, 0.5);
   --aurora-tertiary: rgba(226, 210, 186, 0.38);
+
+  /* Celestial Silk & Orbital Glass Tokens (Light) */
+  --silk-rose-a: rgba(236, 178, 200, 0.56);
+  --silk-rose-b: rgba(216, 146, 178, 0.42);
+  --silk-lavender-a: rgba(206, 190, 236, 0.52);
+  --silk-lavender-b: rgba(176, 156, 218, 0.34);
+  --silk-highlight: rgba(255, 250, 252, 0.85);
+  --silk-fiber: rgba(255, 245, 249, 0.62);
+  --glass-body-a: rgba(255, 246, 250, 0.78);
+  --glass-body-b: rgba(224, 196, 224, 0.46);
+  --glass-rim: rgba(255, 255, 255, 0.92);
+  --glass-refract-rose: rgba(218, 142, 176, 0.44);
+  --glass-refract-lavender: rgba(174, 154, 222, 0.42);
+  --atmo-rose: rgba(245, 216, 229, 0.52);
+  --atmo-lavender: rgba(226, 216, 244, 0.48);
+  --atmo-champagne: rgba(244, 226, 206, 0.42);
+  --illus-moon-light: #fff8f5;
+  --illus-moon-mid: #eed7e1;
+  --illus-moon-shadow: #cbb4c9;
+  --illus-moon-crater: rgba(154, 118, 146, 0.24);
+
+  /* Stellar Hourglass & Stardust Tokens (Light — Rose Quartz & Antique Brass) */
+  --hg-brass-light: #cba671;
+  --hg-brass-mid: #936b37;
+  --hg-brass-dark: #6b4926;
+  --hg-brass-rim: #e4c694;
+  --hg-glass-rose: rgba(201, 133, 160, 0.34);
+  --hg-glass-lav: rgba(161, 138, 181, 0.28);
+  --hg-glass-edge: rgba(115, 80, 46, 0.46);
+  --hg-glass-highlight: rgba(255, 250, 253, 0.88);
+  --hg-sand-main: #a36d42;
+  --hg-sand-accent: #98536f;
+  --hg-sand-bright: #c28e5d;
+  --hg-shadow: rgba(41, 34, 49, 0.14);
+
+  /* Celestial Compass Tokens (Light — Antique Gold Celestial Navigation) */
+  --cmp-brass-rim: #e6c999;
+  --cmp-brass-light: #cba671;
+  --cmp-brass-mid: #936b37;
+  --cmp-brass-dark: #74502d;
+  --cmp-dial-center: #fffdfc;
+  --cmp-dial-mid: #f7eff4;
+  --cmp-dial-edge: #e9dfec;
+  --cmp-engraving: rgba(104, 75, 122, 0.42);
+  --cmp-tick-major: #74502d;
+  --cmp-tick-minor: rgba(147, 107, 55, 0.56);
+  --cmp-needle-rose-a: #d896b0;
+  --cmp-needle-rose-b: #803f5b;
+  --cmp-needle-tail-a: #cba671;
+  --cmp-needle-tail-b: #684b7a;
+  --cmp-rose-light: #cba671;
+  --cmp-rose-shadow: #996f91;
+  --cmp-shadow: rgba(41, 34, 49, 0.14);
+
+  /* Celestial Horizon Tokens (Light — Celestial Sunrise) */
+  --horizon-surface-top: #cfc0dc;
+  --horizon-surface-mid: #e1d4ea;
+  --horizon-surface-deep: #f4edf6;
+  --horizon-rim: #936b37;
+  --horizon-rim-highlight: #e5c898;
+  --horizon-band: rgba(121, 93, 145, 0.2);
+  --horizon-atmo-a: rgba(201, 133, 160, 0.34);
+  --horizon-atmo-b: rgba(161, 138, 181, 0.38);
+  --horizon-star-primary: #936b37;
+  --horizon-star-secondary: #803f5b;
+  --horizon-constellation-line: rgba(147, 107, 55, 0.48);
+
+  /* Celestial Codex Tokens (Light — Rose Quartz Observatory) */
+  --codex-cover-a: #7a3c56;
+  --codex-cover-b: #51253a;
+  --codex-page-a: #fffaf4;
+  --codex-page-b: #efe5e0;
+  --codex-page-edge: #d5c4bc;
+  --codex-ink: rgba(104, 75, 122, 0.42);
+  --codex-highlight-rose: rgba(201, 133, 160, 0.48);
+  --codex-highlight-gold: rgba(147, 107, 55, 0.36);
+  --codex-bookmark: #914d69;
+  --codex-node-fill: #fffaf4;
+  --codex-shadow: rgba(41, 34, 49, 0.14);
 
   /* Crystal 2.5D Material */
   --crystal-facet-1: rgba(226, 216, 246, 0.82);
@@ -179,6 +258,85 @@
   --aurora-primary: rgba(94, 70, 148, 0.32);
   --aurora-secondary: rgba(156, 84, 122, 0.24);
   --aurora-tertiary: rgba(176, 144, 102, 0.16);
+
+  /* Celestial Silk & Orbital Glass Tokens (Dark) */
+  --silk-rose-a: rgba(226, 152, 186, 0.36);
+  --silk-rose-b: rgba(168, 96, 142, 0.28);
+  --silk-lavender-a: rgba(164, 142, 214, 0.32);
+  --silk-lavender-b: rgba(108, 86, 168, 0.24);
+  --silk-highlight: rgba(252, 234, 242, 0.48);
+  --silk-fiber: rgba(244, 216, 232, 0.28);
+  --glass-body-a: rgba(224, 198, 232, 0.28);
+  --glass-body-b: rgba(114, 88, 162, 0.24);
+  --glass-rim: rgba(252, 240, 248, 0.62);
+  --glass-refract-rose: rgba(234, 166, 198, 0.38);
+  --glass-refract-lavender: rgba(168, 146, 224, 0.36);
+  --atmo-rose: rgba(96, 48, 82, 0.28);
+  --atmo-lavender: rgba(64, 52, 112, 0.3);
+  --atmo-champagne: rgba(112, 86, 62, 0.16);
+  --illus-moon-light: #faf1ec;
+  --illus-moon-mid: #d8c2d6;
+  --illus-moon-shadow: #6b5882;
+  --illus-moon-crater: rgba(74, 58, 98, 0.34);
+
+  /* Stellar Hourglass & Stardust Tokens (Dark — Midnight Champagne Brass) */
+  --hg-brass-light: #f2dcb5;
+  --hg-brass-mid: #dcc39b;
+  --hg-brass-dark: #7c623d;
+  --hg-brass-rim: #fff1d4;
+  --hg-glass-rose: rgba(217, 163, 186, 0.24);
+  --hg-glass-lav: rgba(169, 153, 206, 0.22);
+  --hg-glass-edge: rgba(242, 220, 181, 0.54);
+  --hg-glass-highlight: rgba(255, 250, 253, 0.78);
+  --hg-sand-main: #f7dfbe;
+  --hg-sand-accent: #eab2c3;
+  --hg-sand-bright: #fff4e4;
+  --hg-shadow: rgba(4, 3, 12, 0.52);
+
+  /* Celestial Compass Tokens (Dark — Midnight Celestial Navigation) */
+  --cmp-brass-rim: #fff1d6;
+  --cmp-brass-light: #f2dcb5;
+  --cmp-brass-mid: #dcc39b;
+  --cmp-brass-dark: #7c623d;
+  --cmp-dial-center: #281a31;
+  --cmp-dial-mid: #1b1528;
+  --cmp-dial-edge: #110e1d;
+  --cmp-engraving: rgba(185, 164, 216, 0.34);
+  --cmp-tick-major: #f2dcb5;
+  --cmp-tick-minor: rgba(220, 195, 155, 0.48);
+  --cmp-needle-rose-a: #f4c2d4;
+  --cmp-needle-rose-b: #b96e8c;
+  --cmp-needle-tail-a: #dcc39b;
+  --cmp-needle-tail-b: #795f92;
+  --cmp-rose-light: #f2dcb5;
+  --cmp-rose-shadow: #795f92;
+  --cmp-shadow: rgba(4, 3, 12, 0.58);
+
+  /* Celestial Horizon Tokens (Dark — Celestial Twilight) */
+  --horizon-surface-top: #261b38;
+  --horizon-surface-mid: #171326;
+  --horizon-surface-deep: #100f20;
+  --horizon-rim: #dcc39b;
+  --horizon-rim-highlight: #fff1e3;
+  --horizon-band: rgba(185, 164, 216, 0.14);
+  --horizon-atmo-a: rgba(229, 165, 188, 0.26);
+  --horizon-atmo-b: rgba(73, 52, 99, 0.46);
+  --horizon-star-primary: #fff1e3;
+  --horizon-star-secondary: #dcc39b;
+  --horizon-constellation-line: rgba(220, 195, 155, 0.4);
+
+  /* Celestial Codex Tokens (Dark — Midnight Astronomy) */
+  --codex-cover-a: #4c2440;
+  --codex-cover-b: #261324;
+  --codex-page-a: #f0e6dc;
+  --codex-page-b: #d7c5c1;
+  --codex-page-edge: #9f8a96;
+  --codex-ink: rgba(70, 50, 90, 0.45);
+  --codex-highlight-rose: rgba(201, 118, 152, 0.52);
+  --codex-highlight-gold: rgba(196, 158, 98, 0.44);
+  --codex-bookmark: #c985a0;
+  --codex-node-fill: #241932;
+  --codex-shadow: rgba(4, 3, 12, 0.56);
 
   /* Crystal 2.5D Material */
   --crystal-facet-1: rgba(188, 168, 214, 0.48);

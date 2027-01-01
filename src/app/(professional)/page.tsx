@@ -10,6 +10,7 @@ import {
   getSocialLinks,
 } from "@/features/projects/queries";
 import { Navbar } from "@/components/layout/navbar";
+import { GlobalAtmosphere } from "@/components/celestial/global-atmosphere";
 import { SectionTransition } from "@/components/celestial/section-transition";
 import { HeroSection } from "@/features/professional/hero/hero-section";
 import { SelectedWorkSection } from "@/features/professional/selected-work/selected-work-section";
@@ -32,30 +33,39 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main className="relative z-[var(--z-content)]">
-        <HeroSection profile={profile} socialLinks={socialLinks} />
-        <SectionTransition variant="hero-to-work" />
+      <div className="relative overflow-x-clip">
+        <GlobalAtmosphere />
+        <main className="relative z-[var(--z-content)]">
+          <HeroSection profile={profile} socialLinks={socialLinks} />
+          <SectionTransition variant="hero-to-work" />
 
-        <SelectedWorkSection projects={featuredProjects} totalProjectCount={allProjects.length} />
-        <SectionTransition variant="work-to-about" />
+          <SelectedWorkSection projects={featuredProjects} totalProjectCount={allProjects.length} />
+          <SectionTransition variant="work-to-about" />
 
-        <AboutSection profile={profile} education={educationItems} />
-        <SectionTransition variant="about-to-skills" />
+          <AboutSection profile={profile} education={educationItems} />
+          <SectionTransition variant="about-to-skills" />
 
-        <TechnologiesSection categories={skillCategories} projects={allProjects} />
-        <SectionTransition variant="skills-to-experience" />
+          <TechnologiesSection
+            categories={skillCategories}
+            projects={allProjects}
+            research={research}
+          />
+          <SectionTransition variant="skills-to-experience" />
 
-        <JourneySection
-          experiences={experiences}
-          education={educationItems}
-          certifications={certifications}
-        />
-        <SectionTransition variant="experience-to-research" />
+          <JourneySection
+            experiences={experiences}
+            education={educationItems}
+            certifications={certifications}
+          />
+          <SectionTransition variant="experience-to-research" />
 
-        <ResearchSection research={research} />
-        <SectionTransition variant="research-to-contact" />
-      </main>
-      <ContactSection profile={profile} socialLinks={socialLinks} />
+          <ResearchSection research={research} />
+          <SectionTransition variant="research-to-contact" />
+        </main>
+        <div className="relative z-[var(--z-content)]">
+          <ContactSection profile={profile} socialLinks={socialLinks} />
+        </div>
+      </div>
     </>
   );
 }

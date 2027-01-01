@@ -122,6 +122,88 @@
   }
 }
 
+@keyframes cloud-drift-slow {
+  0%,
+  100% {
+    transform: translate3d(-16px, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-mid {
+  0%,
+  100% {
+    transform: translate3d(14px, 0, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 0, 0);
+  }
+}
+
+@keyframes telescope-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes window-warmth {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes lens-glint {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate3d(-2px, 1px, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(2px, -1px, 0);
+  }
+}
+
+@keyframes silk-drift-back {
+  0%,
+  100% {
+    transform: translate3d(-7px, -4px, 0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translate3d(8px, 5px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes silk-drift-middle {
+  0%,
+  100% {
+    transform: translate3d(6px, -5px, 0) rotate(0.4deg);
+  }
+  50% {
+    transform: translate3d(-6px, 6px, 0) rotate(-0.5deg);
+  }
+}
+
+@keyframes silk-drift-front {
+  0%,
+  100% {
+    transform: translate3d(-5px, 2px, 0);
+  }
+  50% {
+    transform: translate3d(6px, -3px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .motion-reveal {
     animation: celestial-reveal var(--duration-reveal) var(--ease-standard) both;
@@ -214,6 +296,39 @@
     animation: shooting-cycle 36s var(--ease-standard) 11s infinite;
   }
 
+  .motion-cloud-slow {
+    animation: cloud-drift-slow 96s var(--ease-smooth) infinite;
+  }
+
+  .motion-cloud-mid {
+    animation: cloud-drift-mid 64s var(--ease-smooth) 6s infinite;
+  }
+
+  .motion-telescope-sway {
+    transform-origin: 214px 206px;
+    animation: telescope-sway 22s var(--ease-smooth) infinite;
+  }
+
+  .motion-window-warmth {
+    animation: window-warmth 12s var(--ease-smooth) infinite;
+  }
+
+  .motion-lens-glint {
+    animation: lens-glint 9s var(--ease-smooth) 1.5s infinite;
+  }
+
+  .motion-silk-back {
+    animation: silk-drift-back 30s var(--ease-smooth) infinite;
+  }
+
+  .motion-silk-middle {
+    animation: silk-drift-middle 23s var(--ease-smooth) 3.5s infinite;
+  }
+
+  .motion-silk-front {
+    animation: silk-drift-front 18s var(--ease-smooth) 1.2s infinite;
+  }
+
   body,
   .theme-surface {
     transition:
@@ -242,7 +357,15 @@
   .motion-glow-breathe,
   .motion-data-flow,
   .motion-shooting-cycle,
-  .motion-shooting-cycle-slow {
+  .motion-shooting-cycle-slow,
+  .motion-cloud-slow,
+  .motion-cloud-mid,
+  .motion-telescope-sway,
+  .motion-window-warmth,
+  .motion-lens-glint,
+  .motion-silk-back,
+  .motion-silk-middle,
+  .motion-silk-front {
     animation: none !important;
   }
 }
@@ -259,6 +382,14 @@
 [data-motion="paused"] .motion-glow-breathe,
 [data-motion="paused"] .motion-data-flow,
 [data-motion="paused"] .motion-shooting-cycle,
-[data-motion="paused"] .motion-shooting-cycle-slow {
+[data-motion="paused"] .motion-shooting-cycle-slow,
+[data-motion="paused"] .motion-cloud-slow,
+[data-motion="paused"] .motion-cloud-mid,
+[data-motion="paused"] .motion-telescope-sway,
+[data-motion="paused"] .motion-window-warmth,
+[data-motion="paused"] .motion-lens-glint,
+[data-motion="paused"] .motion-silk-back,
+[data-motion="paused"] .motion-silk-middle,
+[data-motion="paused"] .motion-silk-front {
   animation-play-state: paused !important;
 }
