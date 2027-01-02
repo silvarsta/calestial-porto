@@ -46,19 +46,21 @@
   --frame-cream: #f4ebd2;
   --frame-blush: #f3e1e9;
   --frame-slate: #e4e9f4;
+  --frame-amethyst: #e8e0f2;
 
   /* Aurora & Atmospheric Layers */
   --aurora-primary: rgba(214, 199, 238, 0.54);
   --aurora-secondary: rgba(240, 206, 222, 0.5);
   --aurora-tertiary: rgba(226, 210, 186, 0.38);
 
-  /* Celestial Silk & Orbital Glass Tokens (Light) */
-  --silk-rose-a: rgba(236, 178, 200, 0.56);
-  --silk-rose-b: rgba(216, 146, 178, 0.42);
-  --silk-lavender-a: rgba(206, 190, 236, 0.52);
-  --silk-lavender-b: rgba(176, 156, 218, 0.34);
-  --silk-highlight: rgba(255, 250, 252, 0.85);
-  --silk-fiber: rgba(255, 245, 249, 0.62);
+  /* Celestial Silk & Orbital Glass Tokens (Light — Blush, Pearl & Lavender Organza) */
+  --silk-rose-a: rgba(212, 138, 170, 0.56);
+  --silk-rose-b: rgba(182, 114, 152, 0.38);
+  --silk-lavender-a: rgba(176, 154, 214, 0.54);
+  --silk-lavender-b: rgba(142, 118, 188, 0.34);
+  --silk-highlight: rgba(255, 250, 253, 0.92);
+  --silk-fiber: rgba(147, 77, 104, 0.34);
+  --silk-shadow: rgba(114, 82, 132, 0.22);
   --glass-body-a: rgba(255, 246, 250, 0.78);
   --glass-body-b: rgba(224, 196, 224, 0.46);
   --glass-rim: rgba(255, 255, 255, 0.92);
@@ -137,6 +139,27 @@
   --codex-spine-glow: rgba(203, 166, 113, 0.32);
   --codex-node-fill: #fffaf4;
   --codex-shadow: rgba(104, 75, 122, 0.22);
+
+  /* Celestial Telescope Tokens (Light — Deep Plum Enamel & Champagne Brass) */
+  --tel-enamel-highlight: #885478;
+  --tel-enamel-light: #6a3d5e;
+  --tel-enamel-mid: #4a2845;
+  --tel-enamel-dark: #2c172c;
+  --tel-brass-rim: #f3dfb8;
+  --tel-brass-light: #d7b47c;
+  --tel-brass-mid: #a47a43;
+  --tel-brass-dark: #6c4b26;
+  --tel-tripod-light: #76586e;
+  --tel-tripod-mid: #533b4f;
+  --tel-tripod-dark: #342333;
+  --tel-lens-outer: #c9b2e6;
+  --tel-lens-mid: #9d7ec2;
+  --tel-lens-rose: #d995b3;
+  --tel-lens-deep: #462d63;
+  --tel-lens-glint: #fffafd;
+  --tel-ray: rgba(152, 119, 75, 0.42);
+  --tel-engraving: rgba(243, 223, 184, 0.42);
+  --tel-shadow: rgba(74, 48, 86, 0.24);
 
   /* Crystal 2.5D Material */
   --crystal-facet-1: rgba(226, 216, 246, 0.82);
@@ -260,19 +283,21 @@
   --frame-cream: #342c24;
   --frame-blush: #302131;
   --frame-slate: #20263a;
+  --frame-amethyst: #241d38;
 
   /* Aurora & Atmospheric Layers */
   --aurora-primary: rgba(94, 70, 148, 0.32);
   --aurora-secondary: rgba(156, 84, 122, 0.24);
   --aurora-tertiary: rgba(176, 144, 102, 0.16);
 
-  /* Celestial Silk & Orbital Glass Tokens (Dark) */
-  --silk-rose-a: rgba(226, 152, 186, 0.36);
-  --silk-rose-b: rgba(168, 96, 142, 0.28);
-  --silk-lavender-a: rgba(164, 142, 214, 0.32);
-  --silk-lavender-b: rgba(108, 86, 168, 0.24);
-  --silk-highlight: rgba(252, 234, 242, 0.48);
-  --silk-fiber: rgba(244, 216, 232, 0.28);
+  /* Celestial Silk & Orbital Glass Tokens (Dark — Mauve, Amethyst & Rose Organza) */
+  --silk-rose-a: rgba(232, 158, 192, 0.44);
+  --silk-rose-b: rgba(174, 96, 148, 0.34);
+  --silk-lavender-a: rgba(176, 148, 224, 0.42);
+  --silk-lavender-b: rgba(112, 84, 176, 0.3);
+  --silk-highlight: rgba(255, 238, 246, 0.62);
+  --silk-fiber: rgba(246, 218, 234, 0.36);
+  --silk-shadow: rgba(26, 16, 44, 0.44);
   --glass-body-a: rgba(224, 198, 232, 0.28);
   --glass-body-b: rgba(114, 88, 162, 0.24);
   --glass-rim: rgba(252, 240, 248, 0.62);
@@ -351,6 +376,27 @@
   --codex-spine-glow: rgba(242, 220, 181, 0.34);
   --codex-node-fill: #241932;
   --codex-shadow: rgba(42, 24, 58, 0.44);
+
+  /* Celestial Telescope Tokens (Dark — Brushed Champagne Brass & Luminous Lavender Lens) */
+  --tel-enamel-highlight: #6c466f;
+  --tel-enamel-light: #4d2f54;
+  --tel-enamel-mid: #321d3b;
+  --tel-enamel-dark: #1b1024;
+  --tel-brass-rim: #fff2d8;
+  --tel-brass-light: #f0d7ac;
+  --tel-brass-mid: #c8a36c;
+  --tel-brass-dark: #745834;
+  --tel-tripod-light: #6d5575;
+  --tel-tripod-mid: #473652;
+  --tel-tripod-dark: #251c30;
+  --tel-lens-outer: #e4d4ff;
+  --tel-lens-mid: #b89ae8;
+  --tel-lens-rose: #f0acc8;
+  --tel-lens-deep: #3d2864;
+  --tel-lens-glint: #ffffff;
+  --tel-ray: rgba(220, 195, 155, 0.46);
+  --tel-engraving: rgba(240, 215, 172, 0.48);
+  --tel-shadow: rgba(4, 3, 14, 0.56);
 
   /* Crystal 2.5D Material */
   --crystal-facet-1: rgba(188, 168, 214, 0.48);

@@ -97,7 +97,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               </div>
             </dl>
 
-            {project.liveUrl || project.repoUrl ? (
+            {project.liveUrl || project.repositoryUrl ? (
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 {project.liveUrl ? (
                   <a
@@ -109,9 +109,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                     Visit Live Site &#8599;
                   </a>
                 ) : null}
-                {project.repoUrl ? (
+                {project.repositoryUrl ? (
                   <a
-                    href={project.repoUrl}
+                    href={project.repositoryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={buttonClasses("secondary", "rounded-full px-6")}

@@ -26,7 +26,7 @@ export const profile: Profile = {
   email: "silvarsta29@gmail.com",
   greeting: "Portfolio of",
   valueProposition:
-    "Web Developer building responsive web interfaces, structured CMS platforms, and practical applications supported by machine learning and NLP.",
+    "I build web experiences that make complex systems easier to use, from public services and CMS platforms to intelligent applications powered by NLP.",
   cvPath: "/cv/silvana-ovarista-cv.pdf",
   cvFileName: "Silvana-Ovarista-CV.pdf",
   portrait: {

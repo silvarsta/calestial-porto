@@ -11,7 +11,9 @@
 - **Phase 3.6 — Continuous Constellation & Interactive Celestial Motion**: Selesai.
 - **Phase 4.0–4.9 & 4.5.1–4.5.2 — Celestial Editorial Redesign & Semantic Technology Constellation**: Selesai; sistem relasi semantik teknologi (`Technology View` & `Project View`), sinkronisasi koordinat SVG/HTML (`validate-constellation.mjs`), dan showcase proyek asimetris.
 - **Phase 5.1–5.2I — Celestial Astronomy Instrument Collection**: Selesai; Refined Celestial Portrait Hero, Ringed Planet + Floating Pearl Orbit, Stellar Hourglass + Stardust Transition, Moon Phase Journey, Interactive Celestial Compass + sticky Experience & Education, 2.5D Celestial Codex + 4-stage Knowledge Journey + Editorial Research Findings, dan Celestial Horizon + 3-column Footer.
-- **Phase 5.3 — Professional Landing Final Polish**: Selesai; compact celestial sun/moon theme switcher (hanya `light` / `dark`, default `dark`, migrasi legacy `system` -> `dark`), penghapusan manual pause animation beserta seluruh selector/handler eksklusifnya (tetap menghormati `prefers-reduced-motion`, `document.hidden`, dan offscreen `IntersectionObserver`), penyempurnaan Selected Work 12-column editorial gallery, serta audit responsif (`360`–`1920px`) & konsistensi Light/Dark mode. Siap menuju **Phase 6**.
+- **Phase 5.3 — Professional Landing Final Polish**: Selesai; compact celestial sun/moon theme switcher, penghapusan manual pause, dan Selected Work 12-column editorial gallery.
+- **Phase 5.3A — Hero Art Direction Refinement (Celestial Silk)**: Selesai; 5-layer organic translucent organza silk (`celestial-silk-layers.tsx`) dengan interpolasi Bézier lokal yang menyamarkan potongan bawah portrait, redesigned celestial disc + asymmetric 10-node constellation + crystal shard, two-line editorial `Silvana / Ovarista` typography, custom celestial `SO` monogram + `Silvanova` wordmark di Navbar, serta Hero bottom bar (`Malang, Indonesia` · `Scroll to explore` · live `WIB` time).
+- **Phase 6A — Project Data Architecture & All Projects Page (`The Project Observatory`)**: Selesai; arsitektur data proyek bertipe TypeScript yang CMS-ready (`src/features/projects/model.ts`, `queries.ts`, `presentation.ts`, `src/content/projects.ts`) dengan 6 proyek terverifikasi (`Majadigi`, `My-Safe`, `NutriMate`, `IndoLegal AI`, `Authentic Polowijen`, `SD PLTB Assessment`), signature 2.5D layered SVG `CelestialTelescope` dengan pivot tracking kursor & optical lens refraction, editorial toolbar dengan URL search params persistence, asymmetric 12-column editorial gallery + 6 presentation variants, compact Index View + viewport-bounded floating preview, shared `SiteFooter`, serta verifikasi penuh `pnpm check`, `pnpm build`, `git diff --check`, dan Playwright MCP lintas Light/Dark + 7 viewport (`360px`–`1920px`). Siap menuju **Phase 6B**.
 
 ## Keputusan Penting
 
@@ -58,4 +60,4 @@
 
 ## Langkah Berikutnya
 
-- Menunggu evaluasi pengguna atas `/design-preview` dan instruksi eksplisit untuk **Phase 3 — Professional Mode**.
+- Siap melanjutkan ke **Phase 6B — Dynamic Project Detail & Image Lightbox** (tipe `caseStudyBlocks`, `gallery`, dan `slug` sudah tersedia pada satu sumber data proyek) setelah instruksi eksplisit dari pengguna.

@@ -1,88 +1,63 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { profile } from "@/content/profile";
-import { getPublishedProjects } from "@/features/projects/queries";
+import { getProjectArchiveMetadata, getPublishedProjects } from "@/features/projects/queries";
 import { Navbar } from "@/components/layout/navbar";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { Container } from "@/components/shared/container";
-import { ProjectsArchiveClient } from "@/features/projects/components/projects-archive-client";
+import { ProjectArchiveHero } from "@/features/projects/components/project-archive-hero";
+import { ProjectArchiveWorkspace } from "@/features/projects/components/project-archive-workspace";
+import { ProjectGallery } from "@/features/projects/components/project-gallery";
+import { ArchiveClosingCta } from "@/features/projects/components/archive-closing-cta";
 
 export const metadata: Metadata = {
   title: `All Projects | ${profile.name}`,
-  description: `Complete archive of web development, CMS, and machine learning projects by ${profile.name}.`,
+  description: `Explore the complete archive of web applications, information systems, mobile apps, and AI/NLP research built by ${profile.name}.`,
 };
 
 export default function ProjectsPage() {
   const projects = getPublishedProjects();
+  const archiveMetadata = getProjectArchiveMetadata(projects);
 
   return (
     <>
       <Navbar />
-      <main className="relative min-h-screen overflow-x-clip pt-28 pb-24 sm:pt-32 lg:pt-36">
-        {/* Star Map Archive Header Ornament */}
-        <svg
+      <div className="relative min-h-screen overflow-x-clip">
+        {/* Soft atmospheric diffusion matching Professional Landing Page */}
+        <div
           aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 1200 240"
-          fill="none"
-          className="pointer-events-none absolute top-16 right-0 left-0 mx-auto h-52 w-full max-w-[var(--container-max)] opacity-60"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
         >
-          <path
-            d="M 760 20 A 380 220 0 0 1 1180 180"
-            stroke="var(--decorative-line)"
-            strokeWidth="1"
+          <div
+            className="absolute top-[34%] left-[-12%] h-[780px] w-[62vw] min-w-[440px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(ellipse 60% 54% at 46% 50%, var(--atmo-lavender) 0%, var(--atmo-rose) 44%, transparent 76%)",
+            }}
           />
-          <path
-            d="M 820 40 A 340 190 0 0 1 1160 190"
-            stroke="var(--decorative-line-soft)"
-            strokeWidth="0.85"
-            strokeDasharray="4 7"
+          <div
+            className="absolute right-[-10%] bottom-[12%] h-[720px] w-[58vw] min-w-[420px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(ellipse 58% 54% at 54% 50%, var(--atmo-rose) 0%, var(--atmo-lavender) 46%, transparent 76%)",
+            }}
           />
-          <path
-            d="M 880 68 L 952 44 L 1030 84 L 1110 56"
-            stroke="var(--decorative-line)"
-            strokeWidth="0.9"
-          />
-          <circle cx="880" cy="68" r="2.2" fill="var(--decorative-gold)" />
-          <circle cx="952" cy="44" r="2.6" fill="var(--decorative-rose)" />
-          <circle cx="1030" cy="84" r="2" fill="var(--decorative-lavender)" />
-          <circle cx="1110" cy="56" r="2.4" fill="var(--decorative-gold)" />
-          <text
-            x="1040"
-            y="128"
-            fill="var(--muted-foreground)"
-            fontSize="10"
-            fontFamily="monospace"
-            opacity="0.6"
-          >
-            RA 07h 57m · ARCHIVE
-          </text>
-        </svg>
+        </div>
 
-        <Container className="relative z-10 flex flex-col gap-12">
-          <header className="flex flex-col gap-4 border-b border-[var(--border)] pb-8">
-            <Link
-              href="/"
-              className="type-caption inline-flex w-fit items-center gap-2 text-[var(--muted-foreground)] transition-colors hover:text-[var(--primary)]"
-            >
-              <span aria-hidden="true">&larr;</span>
-              <span>Back to Home</span>
-            </Link>
+        <main className="relative z-[var(--z-content)]">
+          <ProjectArchiveHero metadata={archiveMetadata} />
 
-            <span className="type-label text-[var(--secondary)]">Star Map Archive</span>
+          <Container className="pt-2 pb-12 sm:pt-4 lg:pt-5 lg:pb-16">
+            <Suspense fallback={<ProjectGallery projects={projects} />}>
+              <ProjectArchiveWorkspace projects={projects} />
+            </Suspense>
+          </Container>
 
-            <h1 className="type-h1 text-[var(--foreground)]">
-              All <span className="type-italic-accent">Projects</span>
-            </h1>
+          <ArchiveClosingCta profile={profile} />
+        </main>
 
-            <p className="type-lead text-[var(--muted-foreground)]">
-              Public service platforms, full-stack Laravel systems, and applied machine learning
-              applications built across internships, capstones, and collaborations.
-            </p>
-          </header>
-
-          <ProjectsArchiveClient projects={projects} />
-        </Container>
-      </main>
+        <SiteFooter profile={profile} surfaceVariant="subtle" />
+      </div>
     </>
   );
 }

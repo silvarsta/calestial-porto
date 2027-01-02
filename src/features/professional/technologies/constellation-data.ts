@@ -259,6 +259,11 @@ export function buildVerifiedWorkCatalog(
 
   if (!research) return projectLinks;
 
+  // Avoid duplicate catalog entries if the thesis research is also represented in published projects
+  if (projectLinks.some((entry) => entry.id === research.id)) {
+    return projectLinks;
+  }
+
   const researchSkillIds = Array.from(
     new Set(
       research.stack
